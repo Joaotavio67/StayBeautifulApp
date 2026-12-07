@@ -8,6 +8,7 @@ import {
   getAvailableSlots,
   getComboSessionService,
   addWorkingDays,
+  COMBO_MIN_SESSION_GAP_DAYS,
   getBookingFloor,
   formatPrice,
   formatDuration,
@@ -222,9 +223,9 @@ export default function BookingPage() {
     ? comboSessions[activeSessionIndex - 1]
     : null
 
-  // Minimum gap between consecutive combo sessions: 5 working days, so a
+  // Minimum gap between consecutive combo sessions (in working days), so a
   // client can't book two sessions right after each other.
-  const MIN_SESSION_GAP_DAYS = 5
+  const MIN_SESSION_GAP_DAYS = COMBO_MIN_SESSION_GAP_DAYS
   const sessionMinDate = previousSession?.date
     ? addWorkingDays(previousSession.date, MIN_SESSION_GAP_DAYS, workingHours, blockedSlots)
     : null

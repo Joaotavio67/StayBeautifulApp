@@ -37,6 +37,12 @@ export function isWorkingDay(date: Date, workingHours: WorkingHours, blockedSlot
   return !isDayBlocked
 }
 
+/**
+ * Minimum gap, in working days, between consecutive combo sessions.
+ * Shared by the public booking page and the admin manual booking.
+ */
+export const COMBO_MIN_SESSION_GAP_DAYS = 3
+
 /** Returns the date that is `count` working days after `start` (skipping closed/blocked days). */
 export function addWorkingDays(start: Date, count: number, workingHours: WorkingHours, blockedSlots: BlockedSlot[]): Date {
   let d = start

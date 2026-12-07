@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import type { Appointment, Service, Combo, BlockedSlot, WorkingHours } from '../../lib/supabase'
-import { formatDateBR, formatPrice, formatPhone, rawPhone, getAvailableSlots, getBookingFloor, buildWhatsAppUrl, buildComboWhatsAppUrl, hasAppointmentConflict, addWorkingDays, getComboSessionService } from '../../lib/utils'
+import { formatDateBR, formatPrice, formatPhone, rawPhone, getAvailableSlots, getBookingFloor, buildWhatsAppUrl, buildComboWhatsAppUrl, hasAppointmentConflict, addWorkingDays, getComboSessionService, COMBO_MIN_SESSION_GAP_DAYS } from '../../lib/utils'
 import { removeCalendarEventForAppointment, syncAppointmentToCalendar } from '../../lib/calendar'
 import { format, isToday, parseISO, startOfWeek, endOfWeek, addDays } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
@@ -45,8 +45,9 @@ type ManualSession = { date: Date | null; time: string | null; outsideHours: boo
 const EMPTY_SESSION: ManualSession = { date: null, time: null, outsideHours: false }
 
 // Same rules as the public booking page: each combo session must be at least
-// 5 working days after the previous one, and all 4 within 30 days of the first.
-const MIN_SESSION_GAP_DAYS = 5
+// COMBO_MIN_SESSION_GAP_DAYS working days after the previous one, and all 4
+// within 30 days of the first.
+const MIN_SESSION_GAP_DAYS = COMBO_MIN_SESSION_GAP_DAYS
 const COMBO_WINDOW_DAYS = 30
 const COMBO_PREFIX = 'combo:'
 
