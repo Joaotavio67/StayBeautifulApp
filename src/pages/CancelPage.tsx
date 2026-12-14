@@ -21,12 +21,9 @@ export default function CancelPage() {
 
   useEffect(() => {
     if (!token) return
+    // Database functions look the appointment up by its link token only (T03).
     supabase
-      .from('appointments')
-      .select('*, service:services(*)')
-      .eq('cancel_token', token)
-      .eq('status', 'confirmed')
-      .maybeSingle()
+      .rpc('get_appointment_by_token', { p_token: token })
       .then(({ data, error: err }) => {
         if (err || !data) setError('Agendamento não encontrado ou já cancelado.')
         else setAppt(data as AppointmentWithService)
@@ -37,11 +34,9 @@ export default function CancelPage() {
   async function handleCancelSingle() {
     if (!appt) return
     setConfirming(true)
-    const { error: err } = await supabase
-      .from('appointments')
-      .update({ status: 'cancelled' })
-      .eq('id', appt.id)
-    if (err) {
+    const { data: cancelled, error: err } = await supabase
+      .rpc('cancel_by_token', { p_token: appt.cancel_token, p_entire_combo: false })
+    if (err || !cancelled) {
       setError('Erro ao cancelar. Tente novamente.')
     } else {
       removeCalendarEventForAppointment(appt.id)
@@ -54,12 +49,10 @@ export default function CancelPage() {
     if (!appt || !appt.combo_group_id) return
     if (!confirm('Tem certeza que deseja cancelar TODAS as 4 sessões deste combo?')) return
     setConfirming(true)
-    const { error: err } = await supabase
-      .from('appointments')
-      .update({ status: 'cancelled' })
-      .eq('combo_group_id', appt.combo_group_id)
+    const { data: cancelled, error: err } = await supabase
+      .rpc('cancel_by_token', { p_token: appt.cancel_token, p_entire_combo: true })
 
-    if (err) {
+    if (err || !cancelled) {
       setError('Erro ao cancelar o combo. Tente novamente.')
     } else {
       removeCalendarEventsForComboGroup(appt.combo_group_id)

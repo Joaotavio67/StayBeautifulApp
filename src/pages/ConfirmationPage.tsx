@@ -34,31 +34,15 @@ export default function ConfirmationPage() {
 
   useEffect(() => {
     if (!state) return
-    const { appointment, comboGroupId } = state
+    const { cancelToken } = state
+    if (!cancelToken) return
 
-    // Check DB status for avisado_whatsapp
-    async function checkAvisado() {
-      if (comboGroupId) {
-        const { data } = await supabase
-          .from('appointments')
-          .select('avisado_whatsapp')
-          .eq('combo_group_id', comboGroupId)
-          .limit(1)
-        if (data && data.length > 0 && data[0].avisado_whatsapp) {
-          setAvisado(true)
-        }
-      } else if (appointment?.id) {
-        const { data } = await supabase
-          .from('appointments')
-          .select('avisado_whatsapp')
-          .eq('id', appointment.id)
-          .single()
-        if (data?.avisado_whatsapp) {
-          setAvisado(true)
-        }
-      }
-    }
-    checkAvisado()
+    // Check DB status for avisado_whatsapp, looked up by the link token (T03)
+    supabase
+      .rpc('get_appointment_by_token', { p_token: cancelToken })
+      .then(({ data }) => {
+        if (data?.avisado_whatsapp) setAvisado(true)
+      })
   }, [state])
 
   useEffect(() => {
@@ -114,16 +98,9 @@ export default function ConfirmationPage() {
   async function handleWhatsAppClick() {
     setLoadingAvisado(true)
     try {
-      if (comboGroupId) {
-        await supabase
-          .from('appointments')
-          .update({ avisado_whatsapp: true })
-          .eq('combo_group_id', comboGroupId)
-      } else if (state?.appointment?.id) {
-        await supabase
-          .from('appointments')
-          .update({ avisado_whatsapp: true })
-          .eq('id', state.appointment.id)
+      // Marks the whole combo when the token belongs to one (T03)
+      if (cancelToken) {
+        await supabase.rpc('mark_whatsapp_notified', { p_token: cancelToken })
       }
       setAvisado(true)
     } catch (err) {

@@ -38,6 +38,26 @@ const DEFAULT_WORKING_HOURS: WorkingHours = {
   sunday:    { open: '08:00', close: '18:00', enabled: false },
 }
 
+// Busy slots come from the get_busy_slots database function (T03): it gives
+// only what the calendar needs, never client names, phones or cancel tokens.
+interface BusySlot {
+  appointment_date: string
+  appointment_time: string
+  status: Appointment['status']
+  service_id: string | null
+  duration_minutes: number | null
+  combo_group_id: string | null
+  combo_name: string | null
+}
+
+function busySlotToAppointment(slot: BusySlot): Appointment {
+  const { duration_minutes, ...rest } = slot
+  return {
+    ...rest,
+    service: duration_minutes != null ? ({ duration_minutes } as Service) : undefined,
+  } as Appointment
+}
+
 export interface ComboSessionSelection {
   date: Date | null
   time: string | null
@@ -59,14 +79,15 @@ export default function BookingPage() {
       const [svcRes, comboRes, apptRes, blockedRes, settingsRes] = await Promise.all([
         supabase.from('services').select('*').eq('is_active', true).order('name'),
         supabase.from('combos').select('*').eq('is_active', true).order('name'),
-        supabase.from('appointments').select('*, service:services(*)').in('status', ['confirmed', 'completed']),
+        supabase.rpc('get_busy_slots'),
         supabase.from('blocked_slots').select('*').eq('is_active', true),
         supabase.from('settings').select('*').eq('key', 'working_hours').single(),
       ])
       // Popularity: standalone bookings per service, distinct bookings per combo
       const serviceCounts = new Map<string, number>()
       const comboGroups = new Map<string, Set<string>>()
-      for (const a of (apptRes.data || []) as Appointment[]) {
+      const busy = ((apptRes.data || []) as BusySlot[]).map(busySlotToAppointment)
+      for (const a of busy) {
         if (a.combo_group_id) {
           if (!a.combo_name) continue
           if (!comboGroups.has(a.combo_name)) comboGroups.set(a.combo_name, new Set())
@@ -96,7 +117,7 @@ export default function BookingPage() {
         setCombos(hydrated)
       }
 
-      if (apptRes.data) setAppointments(apptRes.data as Appointment[])
+      setAppointments(busy)
       if (blockedRes.data) setBlockedSlots(blockedRes.data)
       if (settingsRes.data?.value) setWorkingHours(settingsRes.data.value as WorkingHours)
       setLoading(false)
@@ -280,56 +301,23 @@ export default function BookingPage() {
       if (selectedItemType === 'service' && selectedService && selectedDate && selectedTime) {
         const dateStr = format(selectedDate, 'yyyy-MM-dd')
         
-        let appt = null
-        let error = null
-
-        // Try full payload first
-        const fullPayload = {
+        // Visitors may insert but no longer read appointments back (T03), so
+        // the id and cancel token are generated here instead of by the database.
+        const appt = {
+          id: crypto.randomUUID(),
+          cancel_token: crypto.randomUUID(),
           service_id: selectedService.id,
           client_name: name.trim(),
           client_phone: rawPhone(phone),
           appointment_date: dateStr,
           appointment_time: selectedTime + ':00',
-          status: 'confirmed',
+          status: 'confirmed' as const,
           price: selectedService.price,
           avisado_whatsapp: false,
         }
 
-        const res1 = await supabase
-          .from('appointments')
-          .insert(fullPayload)
-          .select('*, service:services(*)')
-          .single()
-
-        if (res1.error) {
-          console.warn('[Booking] Full insert failed, trying base payload:', res1.error)
-          // Fallback payload without optional columns
-          const basePayload = {
-            service_id: selectedService.id,
-            client_name: name.trim(),
-            client_phone: rawPhone(phone),
-            appointment_date: dateStr,
-            appointment_time: selectedTime + ':00',
-            status: 'confirmed',
-          }
-          const res2 = await supabase
-            .from('appointments')
-            .insert(basePayload)
-            .select('*, service:services(*)')
-            .single()
-
-          if (res2.error) {
-            error = res2.error
-          } else {
-            appt = res2.data
-          }
-        } else {
-          appt = res1.data
-        }
-
-        if (error || !appt) {
-          throw error || new Error('Não foi possível salvar o agendamento.')
-        }
+        const { error } = await supabase.from('appointments').insert(appt)
+        if (error) throw error
 
         const dateFormatted = formatDateBR(dateStr)
         const cancelUrl = `${window.location.origin}/cancelar/${appt.cancel_token}`
@@ -379,6 +367,9 @@ export default function BookingPage() {
           const sessionPrice = idx === 3 ? baseSessionPrice + remainder : baseSessionPrice
           const { serviceId } = getComboSessionService(selectedCombo, idx)
           return {
+            // Generated here: visitors can no longer read rows back (T03).
+            id: crypto.randomUUID(),
+            cancel_token: crypto.randomUUID(),
             service_id: serviceId,
             client_name: name.trim(),
             client_phone: rawPhone(phone),
@@ -393,31 +384,12 @@ export default function BookingPage() {
           }
         })
 
-        let { data: createdAppts, error } = await supabase
-          .from('appointments')
-          .insert(inserts)
-          .select('*')
+        const { error } = await supabase.from('appointments').insert(inserts)
+        if (error) throw error
+        const createdAppts = inserts
 
-        if (error) {
-          console.warn('[Booking] Combo full insert failed, trying base combo payload:', error)
-          const baseInserts = comboSessions.map((s, idx) => ({
-            service_id: getComboSessionService(selectedCombo, idx).serviceId,
-            client_name: name.trim(),
-            client_phone: rawPhone(phone),
-            appointment_date: format(s.date!, 'yyyy-MM-dd'),
-            appointment_time: s.time + ':00',
-            status: 'confirmed',
-          }))
-          const res2 = await supabase
-            .from('appointments')
-            .insert(baseInserts)
-            .select('*')
-
-          if (res2.error) throw res2.error
-          createdAppts = res2.data
-        }
-
-        const firstToken = createdAppts && createdAppts.length > 0 ? createdAppts[0].cancel_token : ''
+        // The link of session 1 opens the combo, which can then be cancelled whole.
+        const firstToken = inserts[0]?.cancel_token ?? ''
         const comboCancelUrl = firstToken ? `${window.location.origin}/cancelar/${firstToken}` : ''
 
         // Push each session to Joyce's Google Calendar with 2h-before reminders
