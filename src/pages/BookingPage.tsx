@@ -50,6 +50,10 @@ interface BusySlot {
   combo_name: string | null
 }
 
+// Postgres "exclusion_violation", raised by the appointments_prevent_overlap
+// trigger when a booking overlaps another one (T01).
+const SLOT_TAKEN_CODE = '23P01'
+
 function busySlotToAppointment(slot: BusySlot): Appointment {
   const { duration_minutes, ...rest } = slot
   return {
@@ -219,12 +223,11 @@ export default function BookingPage() {
     if (selectedItemType === 'service') {
       setSelectedTime(t)
     } else {
+      // Only the date affects later sessions (the gap is counted in days), so
+      // changing a time keeps them — needed when one session loses its slot (T01).
       setComboSessions(prev => {
         const next = [...prev]
         next[activeSessionIndex] = { ...next[activeSessionIndex], time: t }
-        for (let i = activeSessionIndex + 1; i < next.length; i++) {
-          next[i] = { date: null, time: null }
-        }
         return next
       })
       // Auto-advance to the next session once the current one is complete
@@ -292,6 +295,33 @@ export default function BookingPage() {
       setPhoneError('')
     }
     return valid
+  }
+
+  // The database refused the booking because someone else just took the slot
+  // (T01). Keep the service and the client's details, refresh the busy slots
+  // and send her back to pick another time — for a combo, only for the
+  // session that clashed.
+  async function handleSlotTaken(err: { details?: string }) {
+    const { data } = await supabase.rpc('get_busy_slots')
+    if (data) setAppointments((data as BusySlot[]).map(busySlotToAppointment))
+
+    let clash: { date?: string; time?: string } = {}
+    try { clash = JSON.parse(err.details || '{}') } catch { /* keep defaults */ }
+
+    if (selectedItemType === 'combo') {
+      const idx = comboSessions.findIndex(s =>
+        s.date && format(s.date, 'yyyy-MM-dd') === clash.date && s.time === clash.time)
+      const sessionIdx = idx === -1 ? 0 : idx
+      setComboSessions(prev => prev.map((s, i) => (i === sessionIdx ? { ...s, time: null } : s)))
+      setActiveSessionIndex(sessionIdx)
+      setStep(2)
+      alert(`O horário da sessão ${sessionIdx + 1} acabou de ser reservado por outra pessoa. ` +
+        'Escolha outro horário para ela; as outras sessões continuam escolhidas.')
+    } else {
+      setSelectedTime(null)
+      setStep(2)
+      alert('Esse horário acabou de ser reservado, escolha outro.')
+    }
   }
 
   // Handle final submission (Single or Combo)
@@ -447,7 +477,11 @@ export default function BookingPage() {
       }
     } catch (err: any) {
       console.error(err)
-      alert(`Erro ao salvar agendamento: ${err?.message || 'Tente novamente.'}`)
+      if (err?.code === SLOT_TAKEN_CODE) {
+        await handleSlotTaken(err)
+      } else {
+        alert(`Erro ao salvar agendamento: ${err?.message || 'Tente novamente.'}`)
+      }
     } finally {
       setSubmitting(false)
     }
