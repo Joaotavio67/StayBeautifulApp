@@ -1,0 +1,820 @@
+"Issue ID","Issue Type","Summary","Description","Status","Priority","Story Points","Parent","Labels","Labels","Labels","Blocked By"
+"EP1","Epic","Agendamento online pela cliente","h3. Objetivo
+Permitir que a cliente agende sozinha, 24h por dia, sem precisar chamar no WhatsApp.
+
+h3. Métrica de sucesso
+Percentual de agendamentos feitos pelo site vs. agendamento manual.
+
+h3. Itens
+* S01 — Escolher serviço ou combo com busca e ordenação por popularidade (Concluído)
+* S02 — Ver datas e horários disponíveis conforme a duração do serviço (Concluído)
+* S03 — Informar nome e WhatsApp e confirmar o agendamento (Concluído)
+* S04 — Página de confirmação com resumo e valor total (Concluído)
+* S05 — Salvar o agendamento na agenda do celular (Concluído)
+* S06 — Cancelar o agendamento pelo link recebido (Concluído)
+* S07 — Agendar combo de 4 sessões com intervalo mínimo entre sessões (Concluído)
+* S08 — Reagendar o próprio horário pelo link (sem cancelar e marcar de novo) (Backlog / A fazer)
+* S09 — Política de antecedência mínima para cancelar ou reagendar (Backlog / A fazer)
+
+_Ref. backlog: EP1_","Done","Medium","","","","","",""
+"EP2","Epic","Gestão da agenda pela profissional","h3. Objetivo
+Dar à profissional controle total da agenda: ver, criar, reagendar, cancelar e concluir atendimentos.
+
+h3. Métrica de sucesso
+Tempo gasto por dia organizando a agenda.
+
+h3. Itens
+* S10 — Visualizar a agenda com filtros por período e paginação (Concluído)
+* S11 — Criar agendamento manual (inclusive fora do horário e combos) (Concluído)
+* S12 — Reagendar um atendimento pelo painel (Concluído)
+* S13 — Cancelar e reativar atendimentos (Concluído)
+* S14 — Concluir atendimento e pedir avaliação no Google Maps (Concluído)
+* S15 — Histórico de atendimentos concluídos com paginação (Concluído)
+* S16 — Marcar falta (no-show) da cliente (Backlog / A fazer)
+* S17 — Ficha da cliente com histórico de atendimentos (Backlog / A fazer)
+* S18 — Painel de faturamento do mês (Backlog / A fazer)
+* T05 — Trocar alert()/confirm() do navegador por avisos visuais do próprio sistema (Backlog / A fazer)
+
+_Ref. backlog: EP2_","In Progress","Medium","","","","","",""
+"EP3","Epic","Catálogo de serviços e combos","h3. Objetivo
+Manter serviços, preços, durações e pacotes de 4 sessões sempre atualizados no site.
+
+h3. Métrica de sucesso
+Serviços com preço e duração corretos (zero divergência com o salão).
+
+h3. Itens
+* S19 — Cadastrar, editar, ativar e excluir serviços (Concluído)
+* S20 — Cadastrar combos de 4 sessões (Concluído)
+* S21 — Ativar ou desativar o pagamento online por serviço (Concluído)
+* S22 — Mostrar fotos dos serviços no catálogo (Backlog / A fazer)
+
+_Ref. backlog: EP3_","Done","Medium","","","","","",""
+"EP4","Epic","Disponibilidade, horários e bloqueios","h3. Objetivo
+Garantir que só apareçam horários em que a profissional realmente pode atender.
+
+h3. Métrica de sucesso
+Número de conflitos / encaixes errados por mês.
+
+h3. Itens
+* S23 — Configurar horário de funcionamento por dia da semana (Concluído)
+* S24 — Bloquear um dia inteiro ou um intervalo de horário (Concluído)
+* S25 — Expirar automaticamente bloqueios de datas passadas (Concluído)
+* S26 — Intervalo de preparo entre atendimentos (Backlog / A fazer)
+* S27 — Lista de espera para dias lotados (Backlog / A fazer)
+
+_Ref. backlog: EP4_","In Progress","Medium","","","","","",""
+"EP5","Epic","Comunicação e integrações (WhatsApp e Google Agenda)","h3. Objetivo
+Reduzir esquecimentos e faltas mantendo cliente e profissional avisadas.
+
+h3. Métrica de sucesso
+Taxa de faltas (no-show).
+
+h3. Itens
+* S28 — Sincronizar agendamentos com o Google Agenda da profissional (Concluído)
+* S29 — Resumo diário da agenda às 9h (Concluído)
+* S30 — Mensagem de WhatsApp pré-preenchida após agendar (Concluído)
+* S31 — Lembrete automático para a cliente 24h antes do atendimento (Em andamento)
+* SP1 — Spike: avaliar API de WhatsApp para envio automático (custo e viabilidade) (Backlog / A fazer)
+
+_Ref. backlog: EP5_","In Progress","Medium","","","","","",""
+"EP6","Epic","Pagamento online (Mercado Pago)","h3. Objetivo
+Permitir pagamento antecipado para reduzir faltas e facilitar o caixa.
+
+h3. Métrica de sucesso
+Percentual de atendimentos pagos antecipadamente.
+
+h3. Itens
+* S32 — Pagar o atendimento via Mercado Pago após agendar (Concluído)
+* S33 — Registrar o status do pagamento no agendamento (webhook) (Em andamento)
+* S34 — Sinal obrigatório para confirmar combos (Backlog / A fazer)
+
+_Ref. backlog: EP6_","In Progress","Medium","","","","","",""
+"EP7","Epic","Segurança e confiabilidade","h3. Objetivo
+Proteger os dados das clientes e evitar agendamentos duplicados ou alterados por terceiros.
+
+h3. Métrica de sucesso
+Endpoints públicos sem autenticação: meta = 0.
+
+h3. Itens
+* T01 — Impedir dois agendamentos no mesmo horário (validação no servidor) (Backlog / A fazer)
+* T02 — Proteger endpoints administrativos da API com autenticação (Em andamento)
+* T03 — Restringir permissões (RLS) de leitura e alteração de agendamentos (Backlog / A fazer)
+* T04 — Remover scripts e endpoints de teste/diagnóstico de produção (Backlog / A fazer)
+* B01 — Atendimento de serviço excluído passa a ocupar 60 min na agenda (Backlog / A fazer)
+
+_Ref. backlog: EP7_","In Progress","Medium","","","","","",""
+"EP8","Epic","Fidelização e experiência da cliente","h3. Objetivo
+Fazer a cliente voltar mais vezes e indicar o salão.
+
+h3. Métrica de sucesso
+Taxa de retorno de clientes em 60 dias.
+
+h3. Itens
+* S35 — Agendar de novo com 1 clique (repetir o último serviço) (Backlog / A fazer)
+* S36 — Programa de fidelidade (a cada X atendimentos, um benefício) (Backlog / A fazer)
+* S37 — Mensagem de aniversário com cupom (Backlog / A fazer)
+
+_Ref. backlog: EP8_","To Do","Medium","","","","","",""
+"S01","Story","Escolher serviço ou combo com busca e ordenação por popularidade","h3. História
+Como *cliente*, quero *buscar e escolher o serviço ou combo que desejo*, para *encontrar rapidamente o que quero sem rolar a lista inteira*.
+
+h3. Critérios de aceite
+# *Dado* que existem serviços e combos ativos, *quando* acesso a página de agendamento, *então* vejo serviços e combos ordenados dos mais agendados para os menos agendados.
+# *Dado* que digitei parte do nome no campo de busca, *quando* a lista é filtrada, *então* vejo apenas os itens cujo nome contém o texto digitado.
+# *Dado* que um serviço está inativo, *quando* acesso a página, *então* ele não aparece para seleção.
+
+h3. Notas técnicas
+BookingPage.tsx — commit db32fd6 (ordenação por popularidade).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S01_","Done","High","3","EP1","cliente","mvp","",""
+"S02","Story","Ver datas e horários disponíveis conforme a duração do serviço","h3. História
+Como *cliente*, quero *ver somente os horários livres que comportam a duração do serviço escolhido*, para *não marcar um horário que a profissional não consegue atender*.
+
+h3. Critérios de aceite
+# *Dado* que escolhi um serviço de 90 min, *quando* seleciono uma data, *então* vejo horários de 30 em 30 min cujo término não passa do fechamento.
+# *Dado* que já existe atendimento confirmado das 15h às 16h, *quando* escolho a mesma data, *então* nenhum horário que se sobreponha a 15h–16h é exibido.
+# *Dado* que hoje não há mais horários livres, *quando* abro o calendário, *então* a primeira data selecionável é o próximo dia útil.
+# *Dado* que o dia está bloqueado ou é dia de folga, *quando* olho o calendário, *então* a data aparece desabilitada.
+
+h3. Notas técnicas
+utils.ts → getAvailableSlots / getBookingFloor.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S02_","Done","Highest","5","EP1","cliente","mvp","",""
+"S03","Story","Informar nome e WhatsApp e confirmar o agendamento","h3. História
+Como *cliente*, quero *informar meu nome e WhatsApp e confirmar*, para *garantir meu horário e ser contatada pela profissional*.
+
+h3. Critérios de aceite
+# *Dado* que preenchi nome completo e celular válido, *quando* clico em confirmar, *então* o agendamento é salvo com status ""confirmado"" e sou levada à página de confirmação.
+# *Dado* que deixei o nome ou telefone em branco, *quando* clico em confirmar, *então* o sistema não deixa avançar e indica o campo obrigatório.
+# *Dado* que digito o telefone, *quando* o campo perde o foco, *então* o número é formatado como (11) 99999-9999.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S03_","Done","Highest","3","EP1","cliente","mvp","",""
+"S04","Story","Página de confirmação com resumo e valor total","h3. História
+Como *cliente*, quero *ver um resumo com serviço, data, horário e valor*, para *ter certeza de que agendei corretamente*.
+
+h3. Critérios de aceite
+# *Dado* que acabei de agendar, *quando* a página de confirmação abre, *então* vejo serviço, data, horário, endereço e ""Total Geral"".
+# *Dado* que agendei um combo, *quando* a confirmação abre, *então* vejo as 4 sessões com suas datas e o valor do pacote.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S04_","Done","High","2","EP1","cliente","mvp","",""
+"S05","Story","Salvar o agendamento na agenda do celular","h3. História
+Como *cliente*, quero *salvar o horário na agenda do meu celular com um clique*, para *receber o lembrete do próprio celular e não esquecer*.
+
+h3. Critérios de aceite
+# *Dado* que estou na página de confirmação no Android, *quando* toco em ""Salvar na minha agenda"", *então* é aberto o Google Agenda com título, data, horário e endereço preenchidos.
+# *Dado* que estou no iPhone, *quando* toco no botão, *então* é baixado um arquivo .ics que abre no Calendário.
+# *Dado* que agendei um combo, *quando* toco no botão, *então* as 4 sessões são adicionadas.
+
+h3. Notas técnicas
+clientCalendar.ts — commit 36a587a.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S05_","Done","Medium","3","EP1","cliente","","",""
+"S06","Story","Cancelar o agendamento pelo link recebido","h3. História
+Como *cliente*, quero *cancelar meu horário por um link, sem precisar falar com ninguém*, para *liberar o horário para outra pessoa quando não puder ir*.
+
+h3. Critérios de aceite
+# *Dado* que tenho o link de cancelamento válido, *quando* abro o link e confirmo, *então* o status muda para ""cancelado"" e vejo a mensagem ""Cancelado!"".
+# *Dado* que o link é inválido ou já foi usado, *quando* abro o link, *então* vejo a mensagem ""Ops..."" e o botão para fazer novo agendamento.
+# *Dado* que o agendamento foi cancelado, *quando* outra cliente consulta a mesma data, *então* o horário volta a aparecer como disponível.
+
+h3. Notas técnicas
+CancelPage.tsx — usa appointments.cancel_token.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S06_","Done","High","3","EP1","cliente","mvp","",""
+"S07","Story","Agendar combo de 4 sessões com intervalo mínimo entre sessões","h3. História
+Como *cliente*, quero *agendar as 4 sessões do combo de uma vez*, para *garantir todo o pacote sem precisar voltar ao site a cada sessão*.
+
+h3. Critérios de aceite
+# *Dado* que escolhi um combo, *quando* defino a 1ª sessão, *então* a 2ª sessão só pode ser marcada a partir de 3 dias úteis depois da 1ª.
+# *Dado* que todas as 4 sessões foram escolhidas, *quando* confirmo, *então* são criados 4 agendamentos ligados pelo mesmo combo_group_id.
+# *Dado* que um bloqueio cai entre as sessões, *quando* calculo o intervalo, *então* o dia bloqueado não conta como dia útil.
+
+h3. Notas técnicas
+COMBO_MIN_SESSION_GAP_DAYS = 3 (commit fbc5168).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S07_","Done","High","8","EP1","cliente","combo","",""
+"S08","Story","Reagendar o próprio horário pelo link (sem cancelar e marcar de novo)","h3. História
+Como *cliente*, quero *trocar a data ou o horário pelo mesmo link de cancelamento*, para *___*.
+
+h3. Critérios de aceite
+# *Dado* que tenho um agendamento confirmado, *quando* abro o link e escolho ""Reagendar"", *então* ___ (completar).
+
+h3. Dependências
+* É bloqueado por *T03* — Restringir permissões (RLS) de leitura e alteração de agendamentos
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o benefício (""para..."") da história
+* (?) Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)
+* (?) Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)
+* (?) Identificar dependências e criar os links ""bloqueia / é bloqueado por""
+* (?) Definir com a stakeholder: a cliente pode reagendar quantas vezes? Até quantas horas antes?
+* (?) Pensar: o reagendamento deve atualizar o evento no Google Agenda da profissional? (ver S28)
+
+_Ref. backlog: S08_","To Do","Medium","","EP1","cliente","nova-funcionalidade","","T03"
+"S09","Story","Política de antecedência mínima para cancelar ou reagendar","h3. História
+Como *profissional*, quero *definir uma antecedência mínima para a cliente cancelar pelo link*, para *não ficar com horário vazio em cima da hora*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. 🧩 Para completar no refinamento
+* (?) Entrevistar a stakeholder: qual antecedência faz sentido? (ex.: 12h, 24h)
+* (?) Escrever os critérios de aceite: o que a cliente vê quando está fora do prazo?
+* (?) Decidir se o prazo é configurável na tela de Configurações ou fixo
+* (?) Estimar em story points
+* (?) Avaliar dependência com S08 (reagendamento) — devem seguir a mesma regra?
+
+_Ref. backlog: S09_","To Do","Medium","","EP1","cliente","regra-de-negocio","",""
+"S10","Story","Visualizar a agenda com filtros por período e paginação","h3. História
+Como *profissional*, quero *ver meus atendimentos filtrados por dia ou semana*, para *me organizar e saber quem vou atender*.
+
+h3. Critérios de aceite
+# *Dado* que estou logada no painel, *quando* abro a Agenda, *então* vejo os atendimentos confirmados ordenados por data e horário.
+# *Dado* que filtro por ""semana"", *quando* a lista atualiza, *então* vejo de domingo a sábado da semana atual.
+# *Dado* que existem muitos atendimentos, *quando* a lista carrega, *então* ela é paginada.
+
+h3. Notas técnicas
+AgendaPage.tsx — commits 0da3492 e f722843.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S10_","Done","Highest","5","EP2","admin","mvp","",""
+"S11","Story","Criar agendamento manual (inclusive fora do horário e combos)","h3. História
+Como *profissional*, quero *cadastrar um atendimento que a cliente marcou comigo pelo WhatsApp*, para *manter toda a agenda em um só lugar*.
+
+h3. Critérios de aceite
+# *Dado* que preencho serviço, nome, telefone, data e horário, *quando* salvo, *então* o agendamento é criado, sincronizado com o Google Agenda e o WhatsApp da cliente abre com a mensagem.
+# *Dado* que escolho um horário fora do expediente, *quando* salvo, *então* o sistema permite (encaixe), desde que não haja conflito com outro atendimento.
+# *Dado* que há conflito com outro atendimento, *quando* salvo, *então* o sistema avisa e não cria.
+# *Dado* que escolho um combo, *quando* salvo, *então* as 4 sessões são criadas.
+
+h3. Notas técnicas
+Commits 695daf7 e 095b4b8.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S11_","Done","High","5","EP2","admin","","",""
+"S12","Story","Reagendar um atendimento pelo painel","h3. História
+Como *profissional*, quero *mudar data e horário de um atendimento*, para *acomodar pedidos de troca das clientes*.
+
+h3. Critérios de aceite
+# *Dado* que abro ""Reagendar"" em um atendimento, *quando* escolho nova data e horário livres e salvo, *então* o atendimento é atualizado e o evento do Google Agenda é atualizado.
+# *Dado* que não escolho data ou horário, *quando* salvo, *então* vejo ""Selecione a nova data e horário."".
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S12_","Done","High","3","EP2","admin","","",""
+"S13","Story","Cancelar e reativar atendimentos","h3. História
+Como *profissional*, quero *cancelar um atendimento e, se necessário, reativá-lo*, para *corrigir enganos sem precisar recriar o agendamento*.
+
+h3. Critérios de aceite
+# *Dado* que cancelo um atendimento e confirmo, *quando* a ação termina, *então* o status vira ""cancelado"" e o evento sai do Google Agenda.
+# *Dado* que reativo um atendimento cancelado, *quando* confirmo, *então* ele volta a ""confirmado"" se o horário ainda estiver livre.
+
+h3. Notas técnicas
+Commit 031ce32.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S13_","Done","Medium","2","EP2","admin","","",""
+"S14","Story","Concluir atendimento e pedir avaliação no Google Maps","h3. História
+Como *profissional*, quero *marcar o atendimento como concluído e já pedir uma avaliação*, para *aumentar as avaliações do salão no Google*.
+
+h3. Critérios de aceite
+# *Dado* que clico em ""Concluir"", *quando* a ação termina, *então* o status vira ""concluído"" e abre o WhatsApp da cliente com a mensagem e o link de avaliação.
+
+h3. Notas técnicas
+Commits c78fbeb, 687b651, 675ee29.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S14_","Done","Medium","3","EP2","admin","marketing","",""
+"S15","Story","Histórico de atendimentos concluídos com paginação","h3. História
+Como *profissional*, quero *consultar atendimentos já realizados*, para *saber o que cada cliente já fez*.
+
+h3. Critérios de aceite
+# *Dado* que abro o Histórico, *quando* a página carrega, *então* vejo os concluídos, do mais recente ao mais antigo, paginados.
+
+h3. Notas técnicas
+HistoryPage.tsx — commit b4cf8fd.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S15_","Done","Low","3","EP2","admin","","",""
+"S16","Story","Marcar falta (no-show) da cliente","h3. História
+Como *profissional*, quero *registrar quando a cliente não comparece*, para *___*.
+
+h3. Critérios de aceite
+# *Dado* que o horário do atendimento já passou, *quando* clico em ""Faltou"", *então* ___ (completar).
+
+h3. Notas técnicas
+Impacto técnico: hoje o campo status só aceita confirmed | cancelled | completed (CHECK no banco) → precisa de migração.
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o benefício (""para..."") da história
+* (?) Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)
+* (?) Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)
+* (?) Identificar dependências e criar os links ""bloqueia / é bloqueado por""
+* (?) Definir com a stakeholder: o que acontece com uma cliente que falta 2 vezes?
+* (?) Verificar impacto na S17 (ficha da cliente) e na S18 (faturamento)
+
+_Ref. backlog: S16_","To Do","High","","EP2","admin","nova-funcionalidade","",""
+"S17","Story","Ficha da cliente com histórico de atendimentos","h3. História
+Como *profissional*, quero *abrir a ficha de uma cliente e ver tudo o que ela já fez comigo*, para *oferecer um atendimento personalizado*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever os critérios de aceite (o que aparece na ficha? quantidade de visitas, último serviço, faltas, observações?)
+* (?) Decidir como identificar a cliente: pelo telefone? (hoje não existe tabela de clientes)
+* (?) Avaliar se a história está grande demais e precisa ser quebrada (dica: técnica de split por ""fluxo de dados"")
+* (?) Estimar em story points
+* (?) Mapear dependência com S16 (faltas)
+
+_Ref. backlog: S17_","To Do","Medium","","EP2","admin","nova-funcionalidade","",""
+"S18","Story","Painel de faturamento do mês","h3. História
+Como *___*, quero *___*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Ideia levantada pela stakeholder: ""queria saber quanto ganhei no mês"". Card ainda é só uma ideia.
+
+h3. 🧩 Para completar no refinamento
+* (?) Transformar a ideia em história: Como ___, quero ___, para ___
+* (?) Descobrir com a stakeholder quais números importam (total do mês, por serviço, comparação com mês anterior?)
+* (?) Escrever critérios de aceite
+* (?) Avaliar: os valores de combos devem ser divididos pelas 4 sessões ou contados no dia da compra?
+* (?) Estimar e priorizar (MoSCoW: Must / Should / Could / Won't)
+
+_Ref. backlog: S18_","To Do","Low","","EP2","admin","ideia-stakeholder","",""
+"T05","Task","Trocar alert()/confirm() do navegador por avisos visuais do próprio sistema","h3. História
+Como *profissional*, quero *ver mensagens de sucesso e erro bonitas e consistentes*, para *ter uma experiência mais profissional no celular*.
+
+h3. Critérios de aceite
+# *Dado* que salvo um agendamento com sucesso, *quando* a ação termina, *então* vejo um aviso (toast) verde que some sozinho em alguns segundos.
+
+h3. Notas técnicas
+Hoje existem ~15 chamadas de alert()/confirm() em AgendaPage, BlocksPage, ServicesPage e BookingPage.
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever critério para mensagem de erro e para confirmação de ações destrutivas (excluir/cancelar)
+* (?) Estimar em story points
+* (?) Definir se vale fazer em todas as telas de uma vez ou por tela (fatiamento)
+
+_Ref. backlog: T05_","To Do","Low","","EP2","usabilidade","admin","",""
+"S19","Story","Cadastrar, editar, ativar e excluir serviços","h3. História
+Como *profissional*, quero *manter meus serviços com nome, descrição, duração e preço*, para *que o site mostre sempre a informação correta*.
+
+h3. Critérios de aceite
+# *Dado* que preencho nome, duração e preço, *quando* salvo, *então* o serviço aparece no site de agendamento.
+# *Dado* que falta um campo obrigatório, *quando* salvo, *então* vejo ""Preencha todos os campos obrigatórios."".
+# *Dado* que desativo um serviço, *quando* a cliente acessa o site, *então* o serviço não aparece mais.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S19_","Done","Highest","3","EP3","admin","mvp","",""
+"S20","Story","Cadastrar combos de 4 sessões","h3. História
+Como *profissional*, quero *montar pacotes com um serviço para cada uma das 4 sessões e um preço fechado*, para *vender pacotes e fidelizar clientes*.
+
+h3. Critérios de aceite
+# *Dado* que escolho os serviços das sessões 1 a 4 e o preço total, *quando* salvo, *então* o combo aparece no site.
+# *Dado* que um serviço está em uso por um combo, *quando* tento excluí-lo, *então* o banco impede a exclusão (ON DELETE RESTRICT).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S20_","Done","High","5","EP3","admin","combo","",""
+"S21","Story","Ativar ou desativar o pagamento online por serviço","h3. História
+Como *profissional*, quero *escolher quais serviços oferecem pagamento antecipado*, para *cobrar antes só onde faz sentido*.
+
+h3. Critérios de aceite
+# *Dado* que marco ""Habilitar pagamento"" em um serviço, *quando* a cliente agenda esse serviço, *então* a sugestão de pagamento aparece na confirmação.
+# *Dado* que o serviço não tem pagamento habilitado, *quando* a cliente agenda, *então* nenhum modal de pagamento aparece.
+
+h3. Notas técnicas
+Commit 940e29c (campo enable_payment).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S21_","Done","Medium","2","EP3","admin","pagamento","",""
+"S22","Story","Mostrar fotos dos serviços no catálogo","h3. História
+Como *cliente*, quero *ver fotos de resultados de cada serviço*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o benefício (""para..."") da história
+* (?) Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)
+* (?) Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)
+* (?) Identificar dependências e criar os links ""bloqueia / é bloqueado por""
+* (?) Spike técnico: onde guardar as imagens? (Supabase Storage?) e qual tamanho máximo?
+* (?) Perguntar à stakeholder: quantas fotos por serviço? ela tem fotos com autorização das clientes?
+
+_Ref. backlog: S22_","To Do","Low","","EP3","cliente","nova-funcionalidade","",""
+"S23","Story","Configurar horário de funcionamento por dia da semana","h3. História
+Como *profissional*, quero *definir abertura, fechamento e folga de cada dia*, para *que o site só ofereça horários em que eu trabalho*.
+
+h3. Critérios de aceite
+# *Dado* que defino sábado das 08:00 às 18:00, *quando* salvo, *então* o site oferece horários de sábado dentro desse intervalo.
+# *Dado* que desabilito o domingo, *quando* a cliente vê o calendário, *então* os domingos ficam indisponíveis.
+
+h3. Notas técnicas
+Tabela settings, chave working_hours.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S23_","Done","Highest","3","EP4","admin","mvp","",""
+"S24","Story","Bloquear um dia inteiro ou um intervalo de horário","h3. História
+Como *profissional*, quero *bloquear feriados, folgas e compromissos*, para *não receber agendamentos nesses momentos*.
+
+h3. Critérios de aceite
+# *Dado* que marco ""Bloquear o dia inteiro"", *quando* salvo, *então* a data fica indisponível no site.
+# *Dado* que bloqueio das 14:00 às 16:00, *quando* a cliente escolhe a data, *então* nenhum horário que se sobreponha ao bloqueio é exibido.
+# *Dado* que não informo início e fim de um bloqueio parcial, *quando* salvo, *então* vejo ""Informe o horário de início e fim."".
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S24_","Done","High","3","EP4","admin","mvp","",""
+"S25","Task","Expirar automaticamente bloqueios de datas passadas","h3. História
+Como *profissional*, quero *que bloqueios antigos saiam da lista sozinhos*, para *a tela de Bloqueios mostrar só o que importa*.
+
+h3. Critérios de aceite
+# *Dado* que existe um bloqueio de ontem, *quando* o job diário roda às 00:10, *então* o bloqueio fica inativo.
+
+h3. Notas técnicas
+supabase/cron/expire_blocked_slots.sql (pg_cron).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S25_","Done","Low","1","EP4","automacao","","",""
+"S26","Story","Intervalo de preparo entre atendimentos","h3. História
+Como *profissional*, quero *ter alguns minutos livres entre um atendimento e outro*, para *limpar e preparar o espaço sem atrasar a próxima cliente*.
+
+h3. Critérios de aceite
+# *Dado* que o intervalo configurado é 15 min e há atendimento até 15:00, *quando* a cliente consulta horários, *então* ___ (completar: qual o primeiro horário exibido?).
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o critério acima e adicionar: o intervalo vale para encaixes manuais?
+* (?) Definir se o intervalo é global ou por serviço
+* (?) Estimar em story points
+* (?) Identificar dependência: afeta getAvailableSlots (S02) e hasAppointmentConflict (S11)
+
+_Ref. backlog: S26_","To Do","Medium","","EP4","admin","regra-de-negocio","",""
+"S27","Story","Lista de espera para dias lotados","h3. História
+Como *cliente*, quero *entrar numa lista de espera quando o dia que quero está lotado e ser avisada se abrir vaga*, para *conseguir horário sem ficar olhando o site*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Estimada em 13 pontos = grande demais para uma sprint. Exercício: quebrar em histórias menores.
+
+h3. 🧩 Para completar no refinamento
+* (?) Quebrar a história (split) em 2 a 4 histórias menores — ex.: (1) entrar na lista, (2) profissional vê a lista, (3) aviso quando um horário é cancelado
+* (?) Escrever critérios de aceite para cada parte
+* (?) Reestimar cada parte
+* (?) Mapear dependências: o aviso depende do lembrete automático por WhatsApp (S31)?
+
+_Ref. backlog: S27_","To Do","Low","13","EP4","cliente","nova-funcionalidade","precisa-quebrar",""
+"S28","Story","Sincronizar agendamentos com o Google Agenda da profissional","h3. História
+Como *profissional*, quero *que cada agendamento apareça no meu Google Agenda com lembrete 1h antes*, para *não precisar abrir o painel para lembrar dos atendimentos*.
+
+h3. Critérios de aceite
+# *Dado* que uma cliente agenda pelo site, *quando* o agendamento é salvo, *então* um evento com lembrete de 1h é criado no Google Agenda.
+# *Dado* que o agendamento é cancelado, *quando* a ação termina, *então* o evento é removido.
+# *Dado* que um combo é cancelado, *quando* a ação termina, *então* os 4 eventos são removidos.
+
+h3. Notas técnicas
+Edge Function supabase/functions/calendar-sync (conta de serviço Google).
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S28_","Done","High","5","EP5","integracao","google-agenda","",""
+"S29","Story","Resumo diário da agenda às 9h","h3. História
+Como *profissional*, quero *receber às 9h um resumo com todos os atendimentos do dia*, para *começar o dia sabendo o que me espera*.
+
+h3. Critérios de aceite
+# *Dado* que há atendimentos no dia, *quando* o job diário roda, *então* é criado/atualizado um evento ""agenda do dia"" com a lista de clientes e horários.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S29_","Done","Medium","3","EP5","integracao","google-agenda","",""
+"S30","Story","Mensagem de WhatsApp pré-preenchida após agendar","h3. História
+Como *cliente*, quero *enviar meu agendamento para a profissional pelo WhatsApp com um clique*, para *ela ficar sabendo na hora*.
+
+h3. Critérios de aceite
+# *Dado* que estou na confirmação, *quando* toco em enviar pelo WhatsApp, *então* o WhatsApp abre com serviço, data e horário já escritos.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S30_","Done","Medium","2","EP5","integracao","whatsapp","",""
+"S31","Story","Lembrete automático para a cliente 24h antes do atendimento","h3. História
+Como *cliente*, quero *receber um lembrete no dia anterior*, para *não esquecer o horário (e reduzir faltas)*.
+
+h3. Critérios de aceite
+# *Dado* que tenho atendimento confirmado amanhã às 15h, *quando* chega hoje às 15h, *então* recebo uma mensagem com data, horário, endereço e link para cancelar.
+# *Dado* que meu atendimento foi cancelado, *quando* chega o horário do lembrete, *então* ___ (completar).
+
+h3. Dependências
+* É bloqueado por *SP1* — Spike: avaliar API de WhatsApp para envio automático (custo e viabilidade)
+
+h3. Notas técnicas
+Em andamento, mas depende da decisão do Spike SP1 (qual API de WhatsApp usar).
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o 2º critério de aceite
+* (?) Adicionar critério: e se o agendamento foi feito com menos de 24h de antecedência?
+* (?) Criar subtarefas técnicas (job agendado, template de mensagem, registro de envio)
+* (?) Reestimar após o resultado do Spike SP1
+
+_Ref. backlog: S31_","In Progress","High","5","EP5","integracao","whatsapp","reduzir-faltas","SP1"
+"SP1","Task","Spike: avaliar API de WhatsApp para envio automático (custo e viabilidade)","h3. História
+Como *___*, quero *___*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Spike = investigação com tempo limitado (timebox). Resultado esperado: uma recomendação, não código em produção.
+
+h3. 🧩 Para completar no refinamento
+* (?) Definir o timebox (ex.: 1 dia)
+* (?) Listar opções a comparar (ex.: WhatsApp Cloud API oficial, provedores terceiros)
+* (?) Definir os critérios de comparação: custo por mensagem, aprovação de template, facilidade
+* (?) Definir o entregável (ex.: comentário neste card com a decisão)
+
+_Ref. backlog: SP1_","To Do","High","","EP5","spike","whatsapp","",""
+"S32","Story","Pagar o atendimento via Mercado Pago após agendar","h3. História
+Como *cliente*, quero *pagar antecipadamente pelo Mercado Pago (Pix ou cartão)*, para *chegar no salão sem me preocupar com pagamento*.
+
+h3. Critérios de aceite
+# *Dado* que o serviço tem pagamento habilitado, *quando* a confirmação abre, *então* vejo uma sugestão de pagamento com o valor.
+# *Dado* que clico em pagar, *quando* a preferência é criada, *então* sou levada ao Checkout Pro do Mercado Pago.
+# *Dado* que prefiro pagar no salão, *quando* clico em pular, *então* o modal fecha e o agendamento continua válido.
+
+h3. Notas técnicas
+api/create-payment-preference.ts — commit 1ec9606.
+
+h3. Definition of Done
+* (/) Critérios de aceite validados
+* (/) Testado em celular (Android e iPhone)
+* (/) Validado com a stakeholder
+* (/) Publicado em produção (Vercel)
+
+_Ref. backlog: S32_","Done","Medium","5","EP6","pagamento","mercado-pago","",""
+"S33","Story","Registrar o status do pagamento no agendamento (webhook)","h3. História
+Como *profissional*, quero *ver na agenda quais atendimentos já foram pagos*, para *não cobrar duas vezes e saber quanto vou receber no salão*.
+
+h3. Critérios de aceite
+# *Dado* que a cliente pagou pelo Mercado Pago, *quando* o Mercado Pago envia a notificação, *então* o agendamento fica marcado como ""pago"".
+# *Dado* que o pagamento foi recusado, *quando* chega a notificação, *então* ___ (completar).
+
+h3. Notas técnicas
+Hoje não existe webhook nem coluna de status de pagamento: o sistema não sabe se a cliente pagou.
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o critério do pagamento recusado e adicionar o de pagamento estornado
+* (?) Estimar em story points (card já está em andamento sem estimativa — o que isso indica?)
+* (?) Criar subtarefas: migração da coluna, endpoint de webhook, validação da assinatura, selo ""pago"" na Agenda
+
+_Ref. backlog: S33_","In Progress","High","","EP6","pagamento","mercado-pago","",""
+"S34","Story","Sinal obrigatório para confirmar combos","h3. História
+Como *profissional*, quero *exigir um sinal para confirmar um combo de 4 sessões*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Dependências
+* É bloqueado por *S33* — Registrar o status do pagamento no agendamento (webhook)
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar o benefício (""para..."") da história
+* (?) Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)
+* (?) Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)
+* (?) Identificar dependências e criar os links ""bloqueia / é bloqueado por""
+* (?) Perguntar à stakeholder: valor do sinal (fixo ou %)? Devolve se cancelar?
+
+_Ref. backlog: S34_","To Do","Low","","EP6","pagamento","combo","regra-de-negocio","S33"
+"T01","Story","Impedir dois agendamentos no mesmo horário (validação no servidor)","h3. História
+Como *profissional*, quero *que o sistema impeça duas clientes de reservarem o mesmo horário ao mesmo tempo*, para *nunca ter dois atendimentos sobrepostos*.
+
+h3. Critérios de aceite
+# *Dado* que duas clientes escolhem o mesmo horário quase ao mesmo tempo, *quando* ambas confirmam, *então* apenas a primeira é salva e a segunda vê ""esse horário acabou de ser reservado, escolha outro"".
+
+h3. Notas técnicas
+Hoje a checagem de conflito acontece só no navegador (getAvailableSlots). O banco aceita qualquer insert.
+
+h3. 🧩 Para completar no refinamento
+* (?) Adicionar critério para combos (e se só 1 das 4 sessões conflitar?)
+* (?) Revisar a estimativa com o time após entender a solução (constraint no banco x função RPC)
+
+_Ref. backlog: T01_","To Do","Highest","5","EP7","seguranca","confiabilidade","",""
+"T02","Task","Proteger endpoints administrativos da API com autenticação","h3. História
+Como *dona do sistema*, quero *que apenas a profissional autenticada consiga criar ou excluir agendamentos via API*, para *evitar que terceiros apaguem ou criem agendamentos*.
+
+h3. Critérios de aceite
+# *Dado* que faço uma requisição sem token para /api/delete-appointment-by-name, *quando* o servidor responde, *então* recebo 401 e nada é apagado.
+# *Dado* que faço uma requisição sem token para /api/create-appointment, *quando* o servidor responde, *então* recebo 401.
+# *Dado* que o token é inválido, *quando* chamo /api/cleanup-test, *então* recebo 401 sem que a resposta exiba o token enviado.
+
+h3. Notas técnicas
+Endpoints hoje sem autenticação: create-appointment, delete-appointment-by-name, migrate-enable-payment, manual-cleanup.
+
+_Ref. backlog: T02_","In Progress","Highest","3","EP7","seguranca","","",""
+"T03","Story","Restringir permissões (RLS) de leitura e alteração de agendamentos","h3. História
+Como *cliente*, quero *que meu nome e telefone não possam ser lidos ou alterados por outras pessoas*, para *ter meus dados protegidos (LGPD)*.
+
+h3. Critérios de aceite
+# *Dado* que sou uma visitante sem login, *quando* tento alterar um agendamento que não é meu, *então* ___ (completar).
+
+h3. Notas técnicas
+Hoje as políticas appointments_read_public e appointments_update_public liberam leitura e alteração para qualquer um.
+
+h3. 🧩 Para completar no refinamento
+* (?) Completar os critérios de aceite (leitura, alteração, cancelamento pelo token)
+* (?) Estimar em story points
+* (?) Mapear o que quebra: CancelPage, BookingPage (consulta de horários ocupados) — quais telas dependem dessa permissão?
+* (?) Confirmar o link de dependência com S08 (reagendar pelo link)
+
+_Ref. backlog: T03_","To Do","High","","EP7","seguranca","banco","",""
+"T04","Task","Remover scripts e endpoints de teste/diagnóstico de produção","h3. História
+Como *___*, quero *___*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Candidatos: delete-test-appointment.ts, api/cleanup-test.ts, api/manual-cleanup.ts, api/migrate-enable-payment.ts.
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever critério de aceite (ex.: ""Dado o deploy, Quando acesso /api/cleanup-test, Então recebo 404"")
+* (?) Discutir no refinamento: esta tarefa deveria ser parte da T02? (evitar cards duplicados)
+
+_Ref. backlog: T04_","To Do","Low","1","EP7","divida-tecnica","","",""
+"B01","Bug","Atendimento de serviço excluído passa a ocupar 60 min na agenda","h3. História
+Como *___*, quero *___*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Quando um serviço é excluído, o agendamento fica com service_id = NULL e o cálculo de horários assume 60 min (utils.ts, ""?? 60""). Um atendimento de 120 min liberaria horário indevidamente.
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever os passos para reproduzir (1, 2, 3...)
+* (?) Escrever resultado esperado x resultado atual
+* (?) Definir severidade e prioridade
+* (?) Estimar (bug também se estima?) — discutir no refinamento
+
+_Ref. backlog: B01_","To Do","Medium","","EP7","bug","agenda","",""
+"S35","Story","Agendar de novo com 1 clique (repetir o último serviço)","h3. História
+Como *cliente*, quero *repetir meu último serviço sem preencher tudo de novo*, para *agendar mais rápido*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)
+* (?) Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)
+* (?) Identificar dependências e criar os links ""bloqueia / é bloqueado por""
+* (?) Definir como reconhecer a cliente sem login (telefone? link enviado no WhatsApp?)
+
+_Ref. backlog: S35_","To Do","Medium","","EP8","cliente","nova-funcionalidade","",""
+"S36","Story","Programa de fidelidade (a cada X atendimentos, um benefício)","h3. História
+Como *___*, quero *___*, para *___*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Notas técnicas
+Ideia em aberto da stakeholder.
+
+h3. 🧩 Para completar no refinamento
+* (?) Escrever a história no formato Como / Quero / Para
+* (?) Entrevistar a stakeholder: qual o benefício? a cada quantos atendimentos?
+* (?) Escrever critérios de aceite
+* (?) Identificar dependência com S17 (ficha da cliente)
+* (?) Estimar e priorizar
+
+_Ref. backlog: S36_","To Do","Low","","EP8","fidelizacao","ideia-stakeholder","",""
+"S37","Story","Mensagem de aniversário com cupom","h3. História
+Como *profissional*, quero *enviar uma mensagem de parabéns com um desconto*, para *trazer a cliente de volta no mês do aniversário*.
+
+h3. Critérios de aceite
+_(nenhum critério escrito ainda)_
+
+h3. Dependências
+* É bloqueado por *SP1* — Spike: avaliar API de WhatsApp para envio automático (custo e viabilidade)
+
+h3. 🧩 Para completar no refinamento
+* (?) Hoje não guardamos data de nascimento: o que precisa mudar no agendamento? (nova história?)
+* (?) Escrever critérios de aceite
+* (?) Estimar
+* (?) Avaliar LGPD: precisa de consentimento para guardar a data?
+
+_Ref. backlog: S37_","To Do","Low","","EP8","fidelizacao","whatsapp","","SP1"

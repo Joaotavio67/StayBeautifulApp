@@ -1,0 +1,1343 @@
+{
+  "epics": [
+    {
+      "id": "EP1",
+      "title": "Agendamento online pela cliente",
+      "status": "done",
+      "goal": "Permitir que a cliente agende sozinha, 24h por dia, sem precisar chamar no WhatsApp.",
+      "metric": "Percentual de agendamentos feitos pelo site vs. agendamento manual."
+    },
+    {
+      "id": "EP2",
+      "title": "Gestão da agenda pela profissional",
+      "status": "progress",
+      "goal": "Dar à profissional controle total da agenda: ver, criar, reagendar, cancelar e concluir atendimentos.",
+      "metric": "Tempo gasto por dia organizando a agenda."
+    },
+    {
+      "id": "EP3",
+      "title": "Catálogo de serviços e combos",
+      "status": "done",
+      "goal": "Manter serviços, preços, durações e pacotes de 4 sessões sempre atualizados no site.",
+      "metric": "Serviços com preço e duração corretos (zero divergência com o salão)."
+    },
+    {
+      "id": "EP4",
+      "title": "Disponibilidade, horários e bloqueios",
+      "status": "progress",
+      "goal": "Garantir que só apareçam horários em que a profissional realmente pode atender.",
+      "metric": "Número de conflitos / encaixes errados por mês."
+    },
+    {
+      "id": "EP5",
+      "title": "Comunicação e integrações (WhatsApp e Google Agenda)",
+      "status": "progress",
+      "goal": "Reduzir esquecimentos e faltas mantendo cliente e profissional avisadas.",
+      "metric": "Taxa de faltas (no-show)."
+    },
+    {
+      "id": "EP6",
+      "title": "Pagamento online (Mercado Pago)",
+      "status": "progress",
+      "goal": "Permitir pagamento antecipado para reduzir faltas e facilitar o caixa.",
+      "metric": "Percentual de atendimentos pagos antecipadamente."
+    },
+    {
+      "id": "EP7",
+      "title": "Segurança e confiabilidade",
+      "status": "progress",
+      "goal": "Proteger os dados das clientes e evitar agendamentos duplicados ou alterados por terceiros.",
+      "metric": "Endpoints públicos sem autenticação: meta = 0."
+    },
+    {
+      "id": "EP8",
+      "title": "Fidelização e experiência da cliente",
+      "status": "todo",
+      "goal": "Fazer a cliente voltar mais vezes e indicar o salão.",
+      "metric": "Taxa de retorno de clientes em 60 dias."
+    }
+  ],
+  "items": [
+    {
+      "id": "S01",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 3,
+      "labels": [
+        "cliente",
+        "mvp"
+      ],
+      "title": "Escolher serviço ou combo com busca e ordenação por popularidade",
+      "as": "cliente",
+      "want": "buscar e escolher o serviço ou combo que desejo",
+      "so": "encontrar rapidamente o que quero sem rolar a lista inteira",
+      "ac": [
+        [
+          "que existem serviços e combos ativos",
+          "acesso a página de agendamento",
+          "vejo serviços e combos ordenados dos mais agendados para os menos agendados"
+        ],
+        [
+          "que digitei parte do nome no campo de busca",
+          "a lista é filtrada",
+          "vejo apenas os itens cujo nome contém o texto digitado"
+        ],
+        [
+          "que um serviço está inativo",
+          "acesso a página",
+          "ele não aparece para seleção"
+        ]
+      ],
+      "notes": "BookingPage.tsx — commit db32fd6 (ordenação por popularidade)."
+    },
+    {
+      "id": "S02",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "Highest",
+      "points": 5,
+      "labels": [
+        "cliente",
+        "mvp"
+      ],
+      "title": "Ver datas e horários disponíveis conforme a duração do serviço",
+      "as": "cliente",
+      "want": "ver somente os horários livres que comportam a duração do serviço escolhido",
+      "so": "não marcar um horário que a profissional não consegue atender",
+      "ac": [
+        [
+          "que escolhi um serviço de 90 min",
+          "seleciono uma data",
+          "vejo horários de 30 em 30 min cujo término não passa do fechamento"
+        ],
+        [
+          "que já existe atendimento confirmado das 15h às 16h",
+          "escolho a mesma data",
+          "nenhum horário que se sobreponha a 15h–16h é exibido"
+        ],
+        [
+          "que hoje não há mais horários livres",
+          "abro o calendário",
+          "a primeira data selecionável é o próximo dia útil"
+        ],
+        [
+          "que o dia está bloqueado ou é dia de folga",
+          "olho o calendário",
+          "a data aparece desabilitada"
+        ]
+      ],
+      "notes": "utils.ts → getAvailableSlots / getBookingFloor."
+    },
+    {
+      "id": "S03",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "Highest",
+      "points": 3,
+      "labels": [
+        "cliente",
+        "mvp"
+      ],
+      "title": "Informar nome e WhatsApp e confirmar o agendamento",
+      "as": "cliente",
+      "want": "informar meu nome e WhatsApp e confirmar",
+      "so": "garantir meu horário e ser contatada pela profissional",
+      "ac": [
+        [
+          "que preenchi nome completo e celular válido",
+          "clico em confirmar",
+          "o agendamento é salvo com status \"confirmado\" e sou levada à página de confirmação"
+        ],
+        [
+          "que deixei o nome ou telefone em branco",
+          "clico em confirmar",
+          "o sistema não deixa avançar e indica o campo obrigatório"
+        ],
+        [
+          "que digito o telefone",
+          "o campo perde o foco",
+          "o número é formatado como (11) 99999-9999"
+        ]
+      ]
+    },
+    {
+      "id": "S04",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 2,
+      "labels": [
+        "cliente",
+        "mvp"
+      ],
+      "title": "Página de confirmação com resumo e valor total",
+      "as": "cliente",
+      "want": "ver um resumo com serviço, data, horário e valor",
+      "so": "ter certeza de que agendei corretamente",
+      "ac": [
+        [
+          "que acabei de agendar",
+          "a página de confirmação abre",
+          "vejo serviço, data, horário, endereço e \"Total Geral\""
+        ],
+        [
+          "que agendei um combo",
+          "a confirmação abre",
+          "vejo as 4 sessões com suas datas e o valor do pacote"
+        ]
+      ]
+    },
+    {
+      "id": "S05",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 3,
+      "labels": [
+        "cliente"
+      ],
+      "title": "Salvar o agendamento na agenda do celular",
+      "as": "cliente",
+      "want": "salvar o horário na agenda do meu celular com um clique",
+      "so": "receber o lembrete do próprio celular e não esquecer",
+      "ac": [
+        [
+          "que estou na página de confirmação no Android",
+          "toco em \"Salvar na minha agenda\"",
+          "é aberto o Google Agenda com título, data, horário e endereço preenchidos"
+        ],
+        [
+          "que estou no iPhone",
+          "toco no botão",
+          "é baixado um arquivo .ics que abre no Calendário"
+        ],
+        [
+          "que agendei um combo",
+          "toco no botão",
+          "as 4 sessões são adicionadas"
+        ]
+      ],
+      "notes": "clientCalendar.ts — commit 36a587a."
+    },
+    {
+      "id": "S06",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 3,
+      "labels": [
+        "cliente",
+        "mvp"
+      ],
+      "title": "Cancelar o agendamento pelo link recebido",
+      "as": "cliente",
+      "want": "cancelar meu horário por um link, sem precisar falar com ninguém",
+      "so": "liberar o horário para outra pessoa quando não puder ir",
+      "ac": [
+        [
+          "que tenho o link de cancelamento válido",
+          "abro o link e confirmo",
+          "o status muda para \"cancelado\" e vejo a mensagem \"Cancelado!\""
+        ],
+        [
+          "que o link é inválido ou já foi usado",
+          "abro o link",
+          "vejo a mensagem \"Ops...\" e o botão para fazer novo agendamento"
+        ],
+        [
+          "que o agendamento foi cancelado",
+          "outra cliente consulta a mesma data",
+          "o horário volta a aparecer como disponível"
+        ]
+      ],
+      "notes": "CancelPage.tsx — usa appointments.cancel_token."
+    },
+    {
+      "id": "S07",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 8,
+      "labels": [
+        "cliente",
+        "combo"
+      ],
+      "title": "Agendar combo de 4 sessões com intervalo mínimo entre sessões",
+      "as": "cliente",
+      "want": "agendar as 4 sessões do combo de uma vez",
+      "so": "garantir todo o pacote sem precisar voltar ao site a cada sessão",
+      "ac": [
+        [
+          "que escolhi um combo",
+          "defino a 1ª sessão",
+          "a 2ª sessão só pode ser marcada a partir de 3 dias úteis depois da 1ª"
+        ],
+        [
+          "que todas as 4 sessões foram escolhidas",
+          "confirmo",
+          "são criados 4 agendamentos ligados pelo mesmo combo_group_id"
+        ],
+        [
+          "que um bloqueio cai entre as sessões",
+          "calculo o intervalo",
+          "o dia bloqueado não conta como dia útil"
+        ]
+      ],
+      "notes": "COMBO_MIN_SESSION_GAP_DAYS = 3 (commit fbc5168)."
+    },
+    {
+      "id": "S08",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "cliente",
+        "nova-funcionalidade"
+      ],
+      "title": "Reagendar o próprio horário pelo link (sem cancelar e marcar de novo)",
+      "as": "cliente",
+      "want": "trocar a data ou o horário pelo mesmo link de cancelamento",
+      "so": "",
+      "ac": [
+        [
+          "que tenho um agendamento confirmado",
+          "abro o link e escolho \"Reagendar\"",
+          "___ (completar)"
+        ]
+      ],
+      "deps": [
+        "T03"
+      ],
+      "pending": [
+        "Completar o benefício (\"para...\") da história",
+        "Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)",
+        "Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)",
+        "Identificar dependências e criar os links \"bloqueia / é bloqueado por\"",
+        "Definir com a stakeholder: a cliente pode reagendar quantas vezes? Até quantas horas antes?",
+        "Pensar: o reagendamento deve atualizar o evento no Google Agenda da profissional? (ver S28)"
+      ]
+    },
+    {
+      "id": "S09",
+      "epic": "EP1",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "cliente",
+        "regra-de-negocio"
+      ],
+      "title": "Política de antecedência mínima para cancelar ou reagendar",
+      "as": "profissional",
+      "want": "definir uma antecedência mínima para a cliente cancelar pelo link",
+      "so": "não ficar com horário vazio em cima da hora",
+      "ac": [],
+      "pending": [
+        "Entrevistar a stakeholder: qual antecedência faz sentido? (ex.: 12h, 24h)",
+        "Escrever os critérios de aceite: o que a cliente vê quando está fora do prazo?",
+        "Decidir se o prazo é configurável na tela de Configurações ou fixo",
+        "Estimar em story points",
+        "Avaliar dependência com S08 (reagendamento) — devem seguir a mesma regra?"
+      ]
+    },
+    {
+      "id": "S10",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "Highest",
+      "points": 5,
+      "labels": [
+        "admin",
+        "mvp"
+      ],
+      "title": "Visualizar a agenda com filtros por período e paginação",
+      "as": "profissional",
+      "want": "ver meus atendimentos filtrados por dia ou semana",
+      "so": "me organizar e saber quem vou atender",
+      "ac": [
+        [
+          "que estou logada no painel",
+          "abro a Agenda",
+          "vejo os atendimentos confirmados ordenados por data e horário"
+        ],
+        [
+          "que filtro por \"semana\"",
+          "a lista atualiza",
+          "vejo de domingo a sábado da semana atual"
+        ],
+        [
+          "que existem muitos atendimentos",
+          "a lista carrega",
+          "ela é paginada"
+        ]
+      ],
+      "notes": "AgendaPage.tsx — commits 0da3492 e f722843."
+    },
+    {
+      "id": "S11",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 5,
+      "labels": [
+        "admin"
+      ],
+      "title": "Criar agendamento manual (inclusive fora do horário e combos)",
+      "as": "profissional",
+      "want": "cadastrar um atendimento que a cliente marcou comigo pelo WhatsApp",
+      "so": "manter toda a agenda em um só lugar",
+      "ac": [
+        [
+          "que preencho serviço, nome, telefone, data e horário",
+          "salvo",
+          "o agendamento é criado, sincronizado com o Google Agenda e o WhatsApp da cliente abre com a mensagem"
+        ],
+        [
+          "que escolho um horário fora do expediente",
+          "salvo",
+          "o sistema permite (encaixe), desde que não haja conflito com outro atendimento"
+        ],
+        [
+          "que há conflito com outro atendimento",
+          "salvo",
+          "o sistema avisa e não cria"
+        ],
+        [
+          "que escolho um combo",
+          "salvo",
+          "as 4 sessões são criadas"
+        ]
+      ],
+      "notes": "Commits 695daf7 e 095b4b8."
+    },
+    {
+      "id": "S12",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 3,
+      "labels": [
+        "admin"
+      ],
+      "title": "Reagendar um atendimento pelo painel",
+      "as": "profissional",
+      "want": "mudar data e horário de um atendimento",
+      "so": "acomodar pedidos de troca das clientes",
+      "ac": [
+        [
+          "que abro \"Reagendar\" em um atendimento",
+          "escolho nova data e horário livres e salvo",
+          "o atendimento é atualizado e o evento do Google Agenda é atualizado"
+        ],
+        [
+          "que não escolho data ou horário",
+          "salvo",
+          "vejo \"Selecione a nova data e horário.\""
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 2,
+      "labels": [
+        "admin"
+      ],
+      "title": "Cancelar e reativar atendimentos",
+      "as": "profissional",
+      "want": "cancelar um atendimento e, se necessário, reativá-lo",
+      "so": "corrigir enganos sem precisar recriar o agendamento",
+      "ac": [
+        [
+          "que cancelo um atendimento e confirmo",
+          "a ação termina",
+          "o status vira \"cancelado\" e o evento sai do Google Agenda"
+        ],
+        [
+          "que reativo um atendimento cancelado",
+          "confirmo",
+          "ele volta a \"confirmado\" se o horário ainda estiver livre"
+        ]
+      ],
+      "notes": "Commit 031ce32."
+    },
+    {
+      "id": "S14",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 3,
+      "labels": [
+        "admin",
+        "marketing"
+      ],
+      "title": "Concluir atendimento e pedir avaliação no Google Maps",
+      "as": "profissional",
+      "want": "marcar o atendimento como concluído e já pedir uma avaliação",
+      "so": "aumentar as avaliações do salão no Google",
+      "ac": [
+        [
+          "que clico em \"Concluir\"",
+          "a ação termina",
+          "o status vira \"concluído\" e abre o WhatsApp da cliente com a mensagem e o link de avaliação"
+        ]
+      ],
+      "notes": "Commits c78fbeb, 687b651, 675ee29."
+    },
+    {
+      "id": "S15",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "done",
+      "priority": "Low",
+      "points": 3,
+      "labels": [
+        "admin"
+      ],
+      "title": "Histórico de atendimentos concluídos com paginação",
+      "as": "profissional",
+      "want": "consultar atendimentos já realizados",
+      "so": "saber o que cada cliente já fez",
+      "ac": [
+        [
+          "que abro o Histórico",
+          "a página carrega",
+          "vejo os concluídos, do mais recente ao mais antigo, paginados"
+        ]
+      ],
+      "notes": "HistoryPage.tsx — commit b4cf8fd."
+    },
+    {
+      "id": "S16",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "todo",
+      "priority": "High",
+      "points": null,
+      "labels": [
+        "admin",
+        "nova-funcionalidade"
+      ],
+      "title": "Marcar falta (no-show) da cliente",
+      "as": "profissional",
+      "want": "registrar quando a cliente não comparece",
+      "so": "",
+      "ac": [
+        [
+          "que o horário do atendimento já passou",
+          "clico em \"Faltou\"",
+          "___ (completar)"
+        ]
+      ],
+      "notes": "Impacto técnico: hoje o campo status só aceita confirmed | cancelled | completed (CHECK no banco) → precisa de migração.",
+      "pending": [
+        "Completar o benefício (\"para...\") da história",
+        "Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)",
+        "Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)",
+        "Identificar dependências e criar os links \"bloqueia / é bloqueado por\"",
+        "Definir com a stakeholder: o que acontece com uma cliente que falta 2 vezes?",
+        "Verificar impacto na S17 (ficha da cliente) e na S18 (faturamento)"
+      ]
+    },
+    {
+      "id": "S17",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "admin",
+        "nova-funcionalidade"
+      ],
+      "title": "Ficha da cliente com histórico de atendimentos",
+      "as": "profissional",
+      "want": "abrir a ficha de uma cliente e ver tudo o que ela já fez comigo",
+      "so": "oferecer um atendimento personalizado",
+      "ac": [],
+      "pending": [
+        "Escrever os critérios de aceite (o que aparece na ficha? quantidade de visitas, último serviço, faltas, observações?)",
+        "Decidir como identificar a cliente: pelo telefone? (hoje não existe tabela de clientes)",
+        "Avaliar se a história está grande demais e precisa ser quebrada (dica: técnica de split por \"fluxo de dados\")",
+        "Estimar em story points",
+        "Mapear dependência com S16 (faltas)"
+      ]
+    },
+    {
+      "id": "S18",
+      "epic": "EP2",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "admin",
+        "ideia-stakeholder"
+      ],
+      "title": "Painel de faturamento do mês",
+      "as": "",
+      "want": "",
+      "so": "",
+      "ac": [],
+      "notes": "Ideia levantada pela stakeholder: \"queria saber quanto ganhei no mês\". Card ainda é só uma ideia.",
+      "pending": [
+        "Transformar a ideia em história: Como ___, quero ___, para ___",
+        "Descobrir com a stakeholder quais números importam (total do mês, por serviço, comparação com mês anterior?)",
+        "Escrever critérios de aceite",
+        "Avaliar: os valores de combos devem ser divididos pelas 4 sessões ou contados no dia da compra?",
+        "Estimar e priorizar (MoSCoW: Must / Should / Could / Won't)"
+      ]
+    },
+    {
+      "id": "T05",
+      "epic": "EP2",
+      "type": "Task",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "usabilidade",
+        "admin"
+      ],
+      "title": "Trocar alert()/confirm() do navegador por avisos visuais do próprio sistema",
+      "as": "profissional",
+      "want": "ver mensagens de sucesso e erro bonitas e consistentes",
+      "so": "ter uma experiência mais profissional no celular",
+      "ac": [
+        [
+          "que salvo um agendamento com sucesso",
+          "a ação termina",
+          "vejo um aviso (toast) verde que some sozinho em alguns segundos"
+        ]
+      ],
+      "notes": "Hoje existem ~15 chamadas de alert()/confirm() em AgendaPage, BlocksPage, ServicesPage e BookingPage.",
+      "pending": [
+        "Escrever critério para mensagem de erro e para confirmação de ações destrutivas (excluir/cancelar)",
+        "Estimar em story points",
+        "Definir se vale fazer em todas as telas de uma vez ou por tela (fatiamento)"
+      ]
+    },
+    {
+      "id": "S19",
+      "epic": "EP3",
+      "type": "Story",
+      "status": "done",
+      "priority": "Highest",
+      "points": 3,
+      "labels": [
+        "admin",
+        "mvp"
+      ],
+      "title": "Cadastrar, editar, ativar e excluir serviços",
+      "as": "profissional",
+      "want": "manter meus serviços com nome, descrição, duração e preço",
+      "so": "que o site mostre sempre a informação correta",
+      "ac": [
+        [
+          "que preencho nome, duração e preço",
+          "salvo",
+          "o serviço aparece no site de agendamento"
+        ],
+        [
+          "que falta um campo obrigatório",
+          "salvo",
+          "vejo \"Preencha todos os campos obrigatórios.\""
+        ],
+        [
+          "que desativo um serviço",
+          "a cliente acessa o site",
+          "o serviço não aparece mais"
+        ]
+      ]
+    },
+    {
+      "id": "S20",
+      "epic": "EP3",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 5,
+      "labels": [
+        "admin",
+        "combo"
+      ],
+      "title": "Cadastrar combos de 4 sessões",
+      "as": "profissional",
+      "want": "montar pacotes com um serviço para cada uma das 4 sessões e um preço fechado",
+      "so": "vender pacotes e fidelizar clientes",
+      "ac": [
+        [
+          "que escolho os serviços das sessões 1 a 4 e o preço total",
+          "salvo",
+          "o combo aparece no site"
+        ],
+        [
+          "que um serviço está em uso por um combo",
+          "tento excluí-lo",
+          "o banco impede a exclusão (ON DELETE RESTRICT)"
+        ]
+      ]
+    },
+    {
+      "id": "S21",
+      "epic": "EP3",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 2,
+      "labels": [
+        "admin",
+        "pagamento"
+      ],
+      "title": "Ativar ou desativar o pagamento online por serviço",
+      "as": "profissional",
+      "want": "escolher quais serviços oferecem pagamento antecipado",
+      "so": "cobrar antes só onde faz sentido",
+      "ac": [
+        [
+          "que marco \"Habilitar pagamento\" em um serviço",
+          "a cliente agenda esse serviço",
+          "a sugestão de pagamento aparece na confirmação"
+        ],
+        [
+          "que o serviço não tem pagamento habilitado",
+          "a cliente agenda",
+          "nenhum modal de pagamento aparece"
+        ]
+      ],
+      "deps": [],
+      "notes": "Commit 940e29c (campo enable_payment)."
+    },
+    {
+      "id": "S22",
+      "epic": "EP3",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "cliente",
+        "nova-funcionalidade"
+      ],
+      "title": "Mostrar fotos dos serviços no catálogo",
+      "as": "cliente",
+      "want": "ver fotos de resultados de cada serviço",
+      "so": "",
+      "ac": [],
+      "pending": [
+        "Completar o benefício (\"para...\") da história",
+        "Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)",
+        "Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)",
+        "Identificar dependências e criar os links \"bloqueia / é bloqueado por\"",
+        "Spike técnico: onde guardar as imagens? (Supabase Storage?) e qual tamanho máximo?",
+        "Perguntar à stakeholder: quantas fotos por serviço? ela tem fotos com autorização das clientes?"
+      ]
+    },
+    {
+      "id": "S23",
+      "epic": "EP4",
+      "type": "Story",
+      "status": "done",
+      "priority": "Highest",
+      "points": 3,
+      "labels": [
+        "admin",
+        "mvp"
+      ],
+      "title": "Configurar horário de funcionamento por dia da semana",
+      "as": "profissional",
+      "want": "definir abertura, fechamento e folga de cada dia",
+      "so": "que o site só ofereça horários em que eu trabalho",
+      "ac": [
+        [
+          "que defino sábado das 08:00 às 18:00",
+          "salvo",
+          "o site oferece horários de sábado dentro desse intervalo"
+        ],
+        [
+          "que desabilito o domingo",
+          "a cliente vê o calendário",
+          "os domingos ficam indisponíveis"
+        ]
+      ],
+      "notes": "Tabela settings, chave working_hours."
+    },
+    {
+      "id": "S24",
+      "epic": "EP4",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 3,
+      "labels": [
+        "admin",
+        "mvp"
+      ],
+      "title": "Bloquear um dia inteiro ou um intervalo de horário",
+      "as": "profissional",
+      "want": "bloquear feriados, folgas e compromissos",
+      "so": "não receber agendamentos nesses momentos",
+      "ac": [
+        [
+          "que marco \"Bloquear o dia inteiro\"",
+          "salvo",
+          "a data fica indisponível no site"
+        ],
+        [
+          "que bloqueio das 14:00 às 16:00",
+          "a cliente escolhe a data",
+          "nenhum horário que se sobreponha ao bloqueio é exibido"
+        ],
+        [
+          "que não informo início e fim de um bloqueio parcial",
+          "salvo",
+          "vejo \"Informe o horário de início e fim.\""
+        ]
+      ]
+    },
+    {
+      "id": "S25",
+      "epic": "EP4",
+      "type": "Task",
+      "status": "done",
+      "priority": "Low",
+      "points": 1,
+      "labels": [
+        "automacao"
+      ],
+      "title": "Expirar automaticamente bloqueios de datas passadas",
+      "as": "profissional",
+      "want": "que bloqueios antigos saiam da lista sozinhos",
+      "so": "a tela de Bloqueios mostrar só o que importa",
+      "ac": [
+        [
+          "que existe um bloqueio de ontem",
+          "o job diário roda às 00:10",
+          "o bloqueio fica inativo"
+        ]
+      ],
+      "notes": "supabase/cron/expire_blocked_slots.sql (pg_cron)."
+    },
+    {
+      "id": "S26",
+      "epic": "EP4",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "admin",
+        "regra-de-negocio"
+      ],
+      "title": "Intervalo de preparo entre atendimentos",
+      "as": "profissional",
+      "want": "ter alguns minutos livres entre um atendimento e outro",
+      "so": "limpar e preparar o espaço sem atrasar a próxima cliente",
+      "ac": [
+        [
+          "que o intervalo configurado é 15 min e há atendimento até 15:00",
+          "a cliente consulta horários",
+          "___ (completar: qual o primeiro horário exibido?)"
+        ]
+      ],
+      "pending": [
+        "Completar o critério acima e adicionar: o intervalo vale para encaixes manuais?",
+        "Definir se o intervalo é global ou por serviço",
+        "Estimar em story points",
+        "Identificar dependência: afeta getAvailableSlots (S02) e hasAppointmentConflict (S11)"
+      ]
+    },
+    {
+      "id": "S27",
+      "epic": "EP4",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": 13,
+      "labels": [
+        "cliente",
+        "nova-funcionalidade",
+        "precisa-quebrar"
+      ],
+      "title": "Lista de espera para dias lotados",
+      "as": "cliente",
+      "want": "entrar numa lista de espera quando o dia que quero está lotado e ser avisada se abrir vaga",
+      "so": "conseguir horário sem ficar olhando o site",
+      "ac": [],
+      "notes": "Estimada em 13 pontos = grande demais para uma sprint. Exercício: quebrar em histórias menores.",
+      "pending": [
+        "Quebrar a história (split) em 2 a 4 histórias menores — ex.: (1) entrar na lista, (2) profissional vê a lista, (3) aviso quando um horário é cancelado",
+        "Escrever critérios de aceite para cada parte",
+        "Reestimar cada parte",
+        "Mapear dependências: o aviso depende do lembrete automático por WhatsApp (S31)?"
+      ]
+    },
+    {
+      "id": "S28",
+      "epic": "EP5",
+      "type": "Story",
+      "status": "done",
+      "priority": "High",
+      "points": 5,
+      "labels": [
+        "integracao",
+        "google-agenda"
+      ],
+      "title": "Sincronizar agendamentos com o Google Agenda da profissional",
+      "as": "profissional",
+      "want": "que cada agendamento apareça no meu Google Agenda com lembrete 1h antes",
+      "so": "não precisar abrir o painel para lembrar dos atendimentos",
+      "ac": [
+        [
+          "que uma cliente agenda pelo site",
+          "o agendamento é salvo",
+          "um evento com lembrete de 1h é criado no Google Agenda"
+        ],
+        [
+          "que o agendamento é cancelado",
+          "a ação termina",
+          "o evento é removido"
+        ],
+        [
+          "que um combo é cancelado",
+          "a ação termina",
+          "os 4 eventos são removidos"
+        ]
+      ],
+      "notes": "Edge Function supabase/functions/calendar-sync (conta de serviço Google)."
+    },
+    {
+      "id": "S29",
+      "epic": "EP5",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 3,
+      "labels": [
+        "integracao",
+        "google-agenda"
+      ],
+      "title": "Resumo diário da agenda às 9h",
+      "as": "profissional",
+      "want": "receber às 9h um resumo com todos os atendimentos do dia",
+      "so": "começar o dia sabendo o que me espera",
+      "ac": [
+        [
+          "que há atendimentos no dia",
+          "o job diário roda",
+          "é criado/atualizado um evento \"agenda do dia\" com a lista de clientes e horários"
+        ]
+      ]
+    },
+    {
+      "id": "S30",
+      "epic": "EP5",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 2,
+      "labels": [
+        "integracao",
+        "whatsapp"
+      ],
+      "title": "Mensagem de WhatsApp pré-preenchida após agendar",
+      "as": "cliente",
+      "want": "enviar meu agendamento para a profissional pelo WhatsApp com um clique",
+      "so": "ela ficar sabendo na hora",
+      "ac": [
+        [
+          "que estou na confirmação",
+          "toco em enviar pelo WhatsApp",
+          "o WhatsApp abre com serviço, data e horário já escritos"
+        ]
+      ]
+    },
+    {
+      "id": "S31",
+      "epic": "EP5",
+      "type": "Story",
+      "status": "progress",
+      "priority": "High",
+      "points": 5,
+      "labels": [
+        "integracao",
+        "whatsapp",
+        "reduzir-faltas"
+      ],
+      "title": "Lembrete automático para a cliente 24h antes do atendimento",
+      "as": "cliente",
+      "want": "receber um lembrete no dia anterior",
+      "so": "não esquecer o horário (e reduzir faltas)",
+      "ac": [
+        [
+          "que tenho atendimento confirmado amanhã às 15h",
+          "chega hoje às 15h",
+          "recebo uma mensagem com data, horário, endereço e link para cancelar"
+        ],
+        [
+          "que meu atendimento foi cancelado",
+          "chega o horário do lembrete",
+          "___ (completar)"
+        ]
+      ],
+      "deps": [
+        "SP1"
+      ],
+      "notes": "Em andamento, mas depende da decisão do Spike SP1 (qual API de WhatsApp usar).",
+      "pending": [
+        "Completar o 2º critério de aceite",
+        "Adicionar critério: e se o agendamento foi feito com menos de 24h de antecedência?",
+        "Criar subtarefas técnicas (job agendado, template de mensagem, registro de envio)",
+        "Reestimar após o resultado do Spike SP1"
+      ]
+    },
+    {
+      "id": "SP1",
+      "epic": "EP5",
+      "type": "Task",
+      "status": "todo",
+      "priority": "High",
+      "points": null,
+      "labels": [
+        "spike",
+        "whatsapp"
+      ],
+      "title": "Spike: avaliar API de WhatsApp para envio automático (custo e viabilidade)",
+      "as": "",
+      "want": "",
+      "so": "",
+      "ac": [],
+      "notes": "Spike = investigação com tempo limitado (timebox). Resultado esperado: uma recomendação, não código em produção.",
+      "pending": [
+        "Definir o timebox (ex.: 1 dia)",
+        "Listar opções a comparar (ex.: WhatsApp Cloud API oficial, provedores terceiros)",
+        "Definir os critérios de comparação: custo por mensagem, aprovação de template, facilidade",
+        "Definir o entregável (ex.: comentário neste card com a decisão)"
+      ]
+    },
+    {
+      "id": "S32",
+      "epic": "EP6",
+      "type": "Story",
+      "status": "done",
+      "priority": "Medium",
+      "points": 5,
+      "labels": [
+        "pagamento",
+        "mercado-pago"
+      ],
+      "title": "Pagar o atendimento via Mercado Pago após agendar",
+      "as": "cliente",
+      "want": "pagar antecipadamente pelo Mercado Pago (Pix ou cartão)",
+      "so": "chegar no salão sem me preocupar com pagamento",
+      "ac": [
+        [
+          "que o serviço tem pagamento habilitado",
+          "a confirmação abre",
+          "vejo uma sugestão de pagamento com o valor"
+        ],
+        [
+          "que clico em pagar",
+          "a preferência é criada",
+          "sou levada ao Checkout Pro do Mercado Pago"
+        ],
+        [
+          "que prefiro pagar no salão",
+          "clico em pular",
+          "o modal fecha e o agendamento continua válido"
+        ]
+      ],
+      "notes": "api/create-payment-preference.ts — commit 1ec9606."
+    },
+    {
+      "id": "S33",
+      "epic": "EP6",
+      "type": "Story",
+      "status": "progress",
+      "priority": "High",
+      "points": null,
+      "labels": [
+        "pagamento",
+        "mercado-pago"
+      ],
+      "title": "Registrar o status do pagamento no agendamento (webhook)",
+      "as": "profissional",
+      "want": "ver na agenda quais atendimentos já foram pagos",
+      "so": "não cobrar duas vezes e saber quanto vou receber no salão",
+      "ac": [
+        [
+          "que a cliente pagou pelo Mercado Pago",
+          "o Mercado Pago envia a notificação",
+          "o agendamento fica marcado como \"pago\""
+        ],
+        [
+          "que o pagamento foi recusado",
+          "chega a notificação",
+          "___ (completar)"
+        ]
+      ],
+      "notes": "Hoje não existe webhook nem coluna de status de pagamento: o sistema não sabe se a cliente pagou.",
+      "pending": [
+        "Completar o critério do pagamento recusado e adicionar o de pagamento estornado",
+        "Estimar em story points (card já está em andamento sem estimativa — o que isso indica?)",
+        "Criar subtarefas: migração da coluna, endpoint de webhook, validação da assinatura, selo \"pago\" na Agenda"
+      ]
+    },
+    {
+      "id": "S34",
+      "epic": "EP6",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "pagamento",
+        "combo",
+        "regra-de-negocio"
+      ],
+      "title": "Sinal obrigatório para confirmar combos",
+      "as": "profissional",
+      "want": "exigir um sinal para confirmar um combo de 4 sessões",
+      "so": "",
+      "ac": [],
+      "deps": [
+        "S33"
+      ],
+      "pending": [
+        "Completar o benefício (\"para...\") da história",
+        "Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)",
+        "Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)",
+        "Identificar dependências e criar os links \"bloqueia / é bloqueado por\"",
+        "Perguntar à stakeholder: valor do sinal (fixo ou %)? Devolve se cancelar?"
+      ]
+    },
+    {
+      "id": "T01",
+      "epic": "EP7",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Highest",
+      "points": 5,
+      "labels": [
+        "seguranca",
+        "confiabilidade"
+      ],
+      "title": "Impedir dois agendamentos no mesmo horário (validação no servidor)",
+      "as": "profissional",
+      "want": "que o sistema impeça duas clientes de reservarem o mesmo horário ao mesmo tempo",
+      "so": "nunca ter dois atendimentos sobrepostos",
+      "ac": [
+        [
+          "que duas clientes escolhem o mesmo horário quase ao mesmo tempo",
+          "ambas confirmam",
+          "apenas a primeira é salva e a segunda vê \"esse horário acabou de ser reservado, escolha outro\""
+        ]
+      ],
+      "notes": "Hoje a checagem de conflito acontece só no navegador (getAvailableSlots). O banco aceita qualquer insert.",
+      "pending": [
+        "Adicionar critério para combos (e se só 1 das 4 sessões conflitar?)",
+        "Revisar a estimativa com o time após entender a solução (constraint no banco x função RPC)"
+      ]
+    },
+    {
+      "id": "T02",
+      "epic": "EP7",
+      "type": "Task",
+      "status": "progress",
+      "priority": "Highest",
+      "points": 3,
+      "labels": [
+        "seguranca"
+      ],
+      "title": "Proteger endpoints administrativos da API com autenticação",
+      "as": "dona do sistema",
+      "want": "que apenas a profissional autenticada consiga criar ou excluir agendamentos via API",
+      "so": "evitar que terceiros apaguem ou criem agendamentos",
+      "ac": [
+        [
+          "que faço uma requisição sem token para /api/delete-appointment-by-name",
+          "o servidor responde",
+          "recebo 401 e nada é apagado"
+        ],
+        [
+          "que faço uma requisição sem token para /api/create-appointment",
+          "o servidor responde",
+          "recebo 401"
+        ],
+        [
+          "que o token é inválido",
+          "chamo /api/cleanup-test",
+          "recebo 401 sem que a resposta exiba o token enviado"
+        ]
+      ],
+      "notes": "Endpoints hoje sem autenticação: create-appointment, delete-appointment-by-name, migrate-enable-payment, manual-cleanup."
+    },
+    {
+      "id": "T03",
+      "epic": "EP7",
+      "type": "Story",
+      "status": "todo",
+      "priority": "High",
+      "points": null,
+      "labels": [
+        "seguranca",
+        "banco"
+      ],
+      "title": "Restringir permissões (RLS) de leitura e alteração de agendamentos",
+      "as": "cliente",
+      "want": "que meu nome e telefone não possam ser lidos ou alterados por outras pessoas",
+      "so": "ter meus dados protegidos (LGPD)",
+      "ac": [
+        [
+          "que sou uma visitante sem login",
+          "tento alterar um agendamento que não é meu",
+          "___ (completar)"
+        ]
+      ],
+      "notes": "Hoje as políticas appointments_read_public e appointments_update_public liberam leitura e alteração para qualquer um.",
+      "pending": [
+        "Completar os critérios de aceite (leitura, alteração, cancelamento pelo token)",
+        "Estimar em story points",
+        "Mapear o que quebra: CancelPage, BookingPage (consulta de horários ocupados) — quais telas dependem dessa permissão?",
+        "Confirmar o link de dependência com S08 (reagendar pelo link)"
+      ]
+    },
+    {
+      "id": "T04",
+      "epic": "EP7",
+      "type": "Task",
+      "status": "todo",
+      "priority": "Low",
+      "points": 1,
+      "labels": [
+        "divida-tecnica"
+      ],
+      "title": "Remover scripts e endpoints de teste/diagnóstico de produção",
+      "as": "",
+      "want": "",
+      "so": "",
+      "ac": [],
+      "notes": "Candidatos: delete-test-appointment.ts, api/cleanup-test.ts, api/manual-cleanup.ts, api/migrate-enable-payment.ts.",
+      "pending": [
+        "Escrever critério de aceite (ex.: \"Dado o deploy, Quando acesso /api/cleanup-test, Então recebo 404\")",
+        "Discutir no refinamento: esta tarefa deveria ser parte da T02? (evitar cards duplicados)"
+      ]
+    },
+    {
+      "id": "B01",
+      "epic": "EP7",
+      "type": "Bug",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "bug",
+        "agenda"
+      ],
+      "title": "Atendimento de serviço excluído passa a ocupar 60 min na agenda",
+      "as": "",
+      "want": "",
+      "so": "",
+      "ac": [],
+      "notes": "Quando um serviço é excluído, o agendamento fica com service_id = NULL e o cálculo de horários assume 60 min (utils.ts, \"?? 60\"). Um atendimento de 120 min liberaria horário indevidamente.",
+      "pending": [
+        "Escrever os passos para reproduzir (1, 2, 3...)",
+        "Escrever resultado esperado x resultado atual",
+        "Definir severidade e prioridade",
+        "Estimar (bug também se estima?) — discutir no refinamento"
+      ]
+    },
+    {
+      "id": "S35",
+      "epic": "EP8",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Medium",
+      "points": null,
+      "labels": [
+        "cliente",
+        "nova-funcionalidade"
+      ],
+      "title": "Agendar de novo com 1 clique (repetir o último serviço)",
+      "as": "cliente",
+      "want": "repetir meu último serviço sem preencher tudo de novo",
+      "so": "agendar mais rápido",
+      "ac": [],
+      "pending": [
+        "Escrever critérios de aceite no formato Dado / Quando / Então (incluindo cenário de erro)",
+        "Estimar em story points (Planning Poker: 1, 2, 3, 5, 8, 13)",
+        "Identificar dependências e criar os links \"bloqueia / é bloqueado por\"",
+        "Definir como reconhecer a cliente sem login (telefone? link enviado no WhatsApp?)"
+      ]
+    },
+    {
+      "id": "S36",
+      "epic": "EP8",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "fidelizacao",
+        "ideia-stakeholder"
+      ],
+      "title": "Programa de fidelidade (a cada X atendimentos, um benefício)",
+      "as": "",
+      "want": "",
+      "so": "",
+      "ac": [],
+      "notes": "Ideia em aberto da stakeholder.",
+      "pending": [
+        "Escrever a história no formato Como / Quero / Para",
+        "Entrevistar a stakeholder: qual o benefício? a cada quantos atendimentos?",
+        "Escrever critérios de aceite",
+        "Identificar dependência com S17 (ficha da cliente)",
+        "Estimar e priorizar"
+      ]
+    },
+    {
+      "id": "S37",
+      "epic": "EP8",
+      "type": "Story",
+      "status": "todo",
+      "priority": "Low",
+      "points": null,
+      "labels": [
+        "fidelizacao",
+        "whatsapp"
+      ],
+      "title": "Mensagem de aniversário com cupom",
+      "as": "profissional",
+      "want": "enviar uma mensagem de parabéns com um desconto",
+      "so": "trazer a cliente de volta no mês do aniversário",
+      "ac": [],
+      "deps": [
+        "SP1"
+      ],
+      "pending": [
+        "Hoje não guardamos data de nascimento: o que precisa mudar no agendamento? (nova história?)",
+        "Escrever critérios de aceite",
+        "Estimar",
+        "Avaliar LGPD: precisa de consentimento para guardar a data?"
+      ]
+    }
+  ]
+}
