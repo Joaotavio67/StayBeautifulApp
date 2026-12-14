@@ -1,12 +1,11 @@
 import { VercelRequest, VercelResponse } from '@vercel/node'
-import { createClient } from '@supabase/supabase-js'
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js'
+import { sendMissingConfig } from './_lib/auth.js'
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL || ''
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+export default async function handler(_req: VercelRequest, res: VercelResponse) {
+  const supabase = getSupabaseAdmin()
+  if (!supabase) return sendMissingConfig(res)
 
-const supabase = createClient(supabaseUrl, supabaseKey)
-
-export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const { data: services, error } = await supabase
       .from('services')
