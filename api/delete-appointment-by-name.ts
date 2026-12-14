@@ -1,19 +1,15 @@
 import { VercelRequest, VercelResponse } from '@vercel/node'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseUrl = process.env.VITE_SUPABASE_URL || ''
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables')
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey)
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js'
+import { isAdminRequest, sendMissingConfig, sendUnauthorized } from './_lib/auth.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'DELETE') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
+
+  if (!(await isAdminRequest(req))) return sendUnauthorized(res)
+  const supabase = getSupabaseAdmin()
+  if (!supabase) return sendMissingConfig(res)
 
   const { clientName, appointmentDate } = req.query
 

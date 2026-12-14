@@ -1,14 +1,6 @@
 import { VercelRequest, VercelResponse } from '@vercel/node'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseUrl = process.env.VITE_SUPABASE_URL || ''
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables')
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey)
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js'
+import { isAdminRequest, sendMissingConfig, sendUnauthorized } from './_lib/auth.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Only allow POST requests
@@ -16,8 +8,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  // Note: This is now called via Vercel Cron Jobs automatically
-  // Manual invocation requires proper authentication in production
+  if (!(await isAdminRequest(req))) return sendUnauthorized(res)
+  const supabase = getSupabaseAdmin()
+  if (!supabase) return sendMissingConfig(res)
 
   try {
     // Get all cancelled appointments

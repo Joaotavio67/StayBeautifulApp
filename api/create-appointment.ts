@@ -1,20 +1,17 @@
 import { VercelRequest, VercelResponse } from '@vercel/node'
-import { createClient } from '@supabase/supabase-js'
-import { v4 as uuid } from 'crypto'
+import { randomUUID } from 'node:crypto'
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL || ''
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables')
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey)
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js'
+import { isAdminRequest, sendMissingConfig, sendUnauthorized } from './_lib/auth.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
+
+  if (!(await isAdminRequest(req))) return sendUnauthorized(res)
+  const supabase = getSupabaseAdmin()
+  if (!supabase) return sendMissingConfig(res)
 
   const { serviceId, clientName, clientPhone, appointmentDate, appointmentTime } = req.body
 
@@ -24,7 +21,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     // Generate cancel token
-    const cancelToken = uuid().replace(/-/g, '').substring(0, 32)
+    const cancelToken = randomUUID().replace(/-/g, '').substring(0, 32)
 
     // Get service to get price
     const { data: service, error: serviceError } = await supabase

@@ -1,20 +1,17 @@
 import { VercelRequest, VercelResponse } from '@vercel/node'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseUrl = process.env.VITE_SUPABASE_URL || ''
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables')
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey)
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js'
+import { isAdminRequest, isCronRequest, sendMissingConfig, sendUnauthorized } from './_lib/auth.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Vercel Crons always use GET
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
+
+  // Vercel Cron sends CRON_SECRET; the admin can also trigger it manually.
+  if (!(isCronRequest(req) || (await isAdminRequest(req)))) return sendUnauthorized(res)
+  const supabase = getSupabaseAdmin()
+  if (!supabase) return sendMissingConfig(res)
 
   try {
     // Calculate date 3 days ago (as ISO timestamp)
