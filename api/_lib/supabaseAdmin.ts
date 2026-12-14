@@ -11,8 +11,8 @@ let client: SupabaseClient | null = null
  */
 export function getSupabaseAdmin(): SupabaseClient | null {
   if (client) return client
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const url = readEnv('SUPABASE_URL') || readEnv('VITE_SUPABASE_URL')
+  const key = readEnv('SUPABASE_SERVICE_ROLE_KEY')
   if (!url || !key) return null
   client = createClient(url, key, { auth: { persistSession: false } })
   return client

@@ -28,7 +28,7 @@ export async function isAdminRequest(req: VercelRequest): Promise<boolean> {
   const token = bearerToken(req)
   if (!token) return false
 
-  const adminToken = process.env.ADMIN_CLEANUP_TOKEN
+  const adminToken = readEnv('ADMIN_CLEANUP_TOKEN')
   if (adminToken && safeEqual(token, adminToken)) return true
 
   const supabase = getSupabaseAdmin()
@@ -43,7 +43,7 @@ export async function isAdminRequest(req: VercelRequest): Promise<boolean> {
  * Without CRON_SECRET configured, no request passes.
  */
 export function isCronRequest(req: VercelRequest): boolean {
-  const secret = process.env.CRON_SECRET
+  const secret = readEnv('CRON_SECRET')
   const token = bearerToken(req)
   return Boolean(secret && token && safeEqual(token, secret))
 }
