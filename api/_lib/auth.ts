@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { getSupabaseAdmin } from './supabaseAdmin.js'
+import { readEnv } from './env.js'
 
 function bearerToken(req: VercelRequest): string | null {
   const header = req.headers.authorization
