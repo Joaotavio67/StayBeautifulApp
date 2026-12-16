@@ -57,6 +57,7 @@ export interface Appointment {
   combo_session_index?: number | null
   combo_name?: string | null
   google_event_id?: string | null
+  reschedule_count?: number   // times moved through the link (S08), max 2
   created_at: string
   service?: Service
 }
