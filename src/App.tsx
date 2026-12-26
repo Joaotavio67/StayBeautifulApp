@@ -12,6 +12,7 @@ import CancelPage from './pages/CancelPage'
 import AdminLoginPage from './pages/admin/LoginPage'
 import AdminAgendaPage from './pages/admin/AgendaPage'
 import AdminHistoryPage from './pages/admin/HistoryPage'
+import AdminClientsPage from './pages/admin/ClientsPage'
 import AdminServicesPage from './pages/admin/ServicesPage'
 import AdminBlocksPage from './pages/admin/BlocksPage'
 import AdminSettingsPage from './pages/admin/SettingsPage'
@@ -95,6 +96,7 @@ export default function App() {
         <Route index element={<Navigate to="/admin/agenda" replace />} />
         <Route path="agenda" element={<AdminAgendaPage />} />
         <Route path="historico" element={<AdminHistoryPage />} />
+        <Route path="clientes" element={<AdminClientsPage />} />
         <Route path="servicos" element={<AdminServicesPage />} />
         <Route path="bloqueios" element={<AdminBlocksPage />} />
         <Route path="configuracoes" element={<AdminSettingsPage />} />

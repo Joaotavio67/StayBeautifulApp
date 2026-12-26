@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 const NAV_ITEMS = [
   { to: '/admin/agenda',        label: 'Agenda', icon: '📅' },
   { to: '/admin/historico',     label: 'Histórico', icon: '📜' },
+  { to: '/admin/clientes',      label: 'Clientes', icon: '👩' },
   { to: '/admin/servicos',      label: 'Serviços & Combos', icon: '✂️' },
   { to: '/admin/bloqueios',     label: 'Bloqueios', icon: '🚫' },
   { to: '/admin/configuracoes', label: 'Configurações', icon: '⚙️' },

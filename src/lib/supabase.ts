@@ -62,6 +62,15 @@ export interface Appointment {
   service?: Service
 }
 
+/** A row of the list_clients function: one per client (T07, S46). */
+export interface Client {
+  id: string
+  name: string
+  phone: string | null   // digits only, with DDD; null = not known yet
+  notes: string | null
+  visits: number         // past appointments that were not cancelled
+}
+
 export interface BlockedSlot {
   id: string
   blocked_date: string       // YYYY-MM-DD
