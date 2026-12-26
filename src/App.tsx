@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
-import type { Session } from '@supabase/supabase-js'
 
 // Public pages
 import HomePage from './pages/HomePage'
@@ -18,18 +17,52 @@ import AdminBlocksPage from './pages/admin/BlocksPage'
 import AdminSettingsPage from './pages/admin/SettingsPage'
 import AdminLayout from './components/AdminLayout'
 
-function RequireAuth({ children }: { children: React.ReactNode }) {
-  const [session, setSession] = useState<Session | null | undefined>(undefined)
+/**
+ * Lets only the salon's admin into the panel (T06). The database enforces the
+ * same rule; this just sends everyone else to the right page.
+ */
+function RequireAdmin({ children }: { children: React.ReactNode }) {
+  // undefined = still loading, null = logged out
+  const [userId, setUserId] = useState<string | null | undefined>(undefined)
+  // Kept with the user it belongs to, so a new login never reuses an old answer.
+  const [check, setCheck] = useState<{ userId: string; result: 'admin' | 'client' | 'error' } | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null))
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
+      setUserId(session?.user.id ?? null)
     })
     return () => subscription.unsubscribe()
   }, [])
 
-  if (session === undefined) {
+  useEffect(() => {
+    if (!userId) return
+    let stale = false
+    supabase.rpc('is_admin').then(({ data, error }) => {
+      if (stale) return
+      if (error) console.error('[admin] permission check failed:', error)
+      setCheck({ userId, result: error ? 'error' : data === true ? 'admin' : 'client' })
+    })
+    return () => { stale = true }
+  }, [userId, attempt])
+
+  if (userId === null) return <Navigate to="/admin/login" replace />
+
+  const result = check && check.userId === userId ? check.result : null
+
+  if (result === 'error') {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1.25rem', textAlign: 'center' }}>
+        <p>Não foi possível verificar o seu acesso. Confira a internet e tente de novo.</p>
+        <button className="btn btn--filled" onClick={() => { setCheck(null); setAttempt(a => a + 1) }}>
+          Tentar de novo
+        </button>
+      </div>
+    )
+  }
+
+  if (!result) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
         <div className="spinner" />
@@ -37,7 +70,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
     )
   }
 
-  return session ? <>{children}</> : <Navigate to="/admin/login" replace />
+  return result === 'admin' ? <>{children}</> : <Navigate to="/agendar" replace />
 }
 
 export default function App() {
@@ -54,9 +87,9 @@ export default function App() {
       <Route
         path="/admin"
         element={
-          <RequireAuth>
+          <RequireAdmin>
             <AdminLayout />
-          </RequireAuth>
+          </RequireAdmin>
         }
       >
         <Route index element={<Navigate to="/admin/agenda" replace />} />

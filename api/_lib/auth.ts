@@ -19,11 +19,8 @@ function safeEqual(a: string, b: string): boolean {
 
 /**
  * True when the request comes from the salon's admin: either the
- * ADMIN_CLEANUP_TOKEN (for scripts) or the access token of a logged-in
- * Supabase session (the admin panel).
- *
- * Today the only Supabase Auth user is the professional, so any valid session
- * counts as admin. When client login is built, T06 must narrow this check.
+ * ADMIN_CLEANUP_TOKEN (for scripts) or the access token of a Supabase
+ * session (the admin panel) whose user is listed in public.admins (T06).
  */
 export async function isAdminRequest(req: VercelRequest): Promise<boolean> {
   const token = bearerToken(req)
@@ -35,7 +32,14 @@ export async function isAdminRequest(req: VercelRequest): Promise<boolean> {
   const supabase = getSupabaseAdmin()
   if (!supabase) return false
   const { data, error } = await supabase.auth.getUser(token)
-  return !error && Boolean(data.user)
+  if (error || !data.user) return false
+
+  const { data: admin, error: adminError } = await supabase
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', data.user.id)
+    .maybeSingle()
+  return !adminError && Boolean(admin)
 }
 
 /**

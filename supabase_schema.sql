@@ -112,6 +112,9 @@ INSERT INTO settings (key, value) VALUES
 ON CONFLICT (key) DO NOTHING;
 
 -- RLS
+-- ATENÇÃO: não rode este bloco no banco de produção. As permissões atuais
+-- estão em supabase/migrations (T03 e T06); este bloco as desfaria e abriria
+-- os dados das clientes. Em um banco novo, rode as migrações logo depois.
 ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS services_read_public ON services;
 DROP POLICY IF EXISTS services_write_admin ON services;
